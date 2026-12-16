@@ -1,0 +1,406 @@
+---
+import { Image } from 'astro:assets';
+import { Icon } from 'astro-icon/components';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { site, services, destinations } from '../data/site';
+import hero from '../assets/images/hero-sukhothai.jpg';
+import sukhothaiWat from '../assets/images/sukhothai-wat.jpg';
+import sukhothaiSunset from '../assets/images/sukhothai-sunset.jpg';
+import phitsBuddha from '../assets/images/phitsanulok-buddha.jpg';
+
+const features = [
+  {
+    icon: 'lucide:plane-landing',
+    title: 'Airport pickups',
+    text: 'Pickup and drop-off at Phitsanulok Airport (PHS).',
+  },
+  {
+    icon: 'lucide:car-front',
+    title: 'Private sedan',
+    text: 'Air-conditioned car reserved for you and your group.',
+  },
+  {
+    icon: 'lucide:landmark',
+    title: 'Day trips',
+    text: 'Sukhothai and nearby provinces at your own pace.',
+  },
+  {
+    icon: 'lucide:message-circle',
+    title: 'Easy booking',
+    text: 'Arrange everything directly on LINE or by phone.',
+  },
+];
+
+const steps = [
+  {
+    num: '01',
+    icon: 'lucide:send',
+    title: 'Send your trip details',
+    text: 'Message us on LINE, call or email with your date, pickup point, destination and number of passengers.',
+  },
+  {
+    num: '02',
+    icon: 'lucide:badge-check',
+    title: 'Get a quote & confirm',
+    text: 'We’ll confirm availability and agree a price for your trip before you book.',
+  },
+  {
+    num: '03',
+    icon: 'lucide:car-front',
+    title: 'Enjoy the ride',
+    text: 'Your driver meets you at the agreed place and time and takes you to your destination in comfort.',
+  },
+];
+
+const exampleTrips = [
+  'Phitsanulok Airport (PHS) ↔ Phitsanulok city',
+  'Phitsanulok ↔ Sukhothai Historical Park',
+  'Phitsanulok ↔ Phichit',
+  'Phitsanulok ↔ Uttaradit',
+  'Phitsanulok ↔ Kamphaeng Phet',
+  'Phitsanulok ↔ Phetchabun',
+];
+
+const otherDestinations = destinations.filter((d) => !['phitsanulok', 'sukhothai'].includes(d.slug));
+---
+
+<BaseLayout
+  title="Phitsanulok Car Service | Private Transfers & Day Trips in Phitsanulok"
+  description="Private air-conditioned car transfers and day trips from Phitsanulok, Thailand. Airport pickups at Phitsanulok Airport (PHS), city rides and sightseeing to Sukhothai, Phichit, Uttaradit and beyond."
+>
+  <!-- Hero -->
+  <section class="relative isolate overflow-hidden bg-carbon-950 text-white">
+    <div class="absolute inset-0 -z-20">
+      <Image
+        src={hero}
+        alt=""
+        widths={[640, 960, 1280, 1600, 2000, 2400]}
+        sizes="100vw"
+        format="webp"
+        quality={78}
+        loading="eager"
+        fetchpriority="high"
+        class="h-full w-full object-cover object-[62%_center] opacity-75"
+      />
+    </div>
+    <div class="absolute inset-0 -z-10 bg-gradient-to-r from-carbon-950 via-carbon-950/88 to-carbon-950/25" aria-hidden="true"></div>
+    <div class="absolute inset-0 -z-10 bg-gradient-to-t from-carbon-950 via-transparent to-carbon-950/45" aria-hidden="true"></div>
+    <div class="pointer-events-none absolute right-0 top-0 -z-10 h-40 w-56 text-white/[0.05] checker" aria-hidden="true"></div>
+
+    <div class="wrap relative pb-36 pt-16 sm:pt-20 lg:pb-48 lg:pt-28">
+      <p class="eyebrow text-signal-400">Private car service · Phitsanulok, Thailand</p>
+      <h1 class="display mt-6 max-w-4xl text-[3.5rem] leading-[0.88] sm:text-7xl lg:text-8xl xl:text-[6.5rem]">
+        Your private driver in <span class="text-signal-400">Phitsanulok.</span>
+      </h1>
+      <p class="mt-7 max-w-xl text-base leading-7 text-white/70 sm:text-lg sm:leading-8">
+        Comfortable, air-conditioned sedan with a local driver. We pick you up at Phitsanulok Airport (PHS), take you
+        around the city, or drive you on a day trip to Sukhothai and nearby provinces.
+      </p>
+      <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+        {
+          site.phone.display && (
+            <a href={site.phone.href} class="btn btn-primary">
+              <Icon name="lucide:phone" size={16} />
+              Call {site.phone.display}
+            </a>
+          )
+        }
+        <a href="/contact/" class="btn btn-outline-light">
+          Plan your trip
+          <Icon name="lucide:arrow-right" size={16} />
+        </a>
+      </div>
+      <p class="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-white/60">
+        <span class="inline-flex items-center gap-2">
+          <Icon name="lucide:message-circle" size={15} class="text-signal-400" />
+          LINE: {site.line.display}
+        </span>
+        <span class="inline-flex items-center gap-2">
+          <Icon name="lucide:mail" size={15} class="text-signal-400" />
+          {site.email}
+        </span>
+      </p>
+    </div>
+  </section>
+
+  <!-- Feature strip -->
+  <section class="relative z-10 -mt-20 lg:-mt-24" aria-label={`Why choose ${site.name}`}>
+    <div class="wrap grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {
+        features.map((feature) => (
+          <div class="reveal flex gap-4 rounded-2xl border border-carbon-900/[0.06] bg-white p-5 shadow-card">
+            <span class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-signal-600 text-white">
+              <Icon name={feature.icon} size={20} />
+            </span>
+            <div>
+              <h2 class="font-display text-[22px] font-bold uppercase leading-none tracking-wide text-carbon-950">
+                {feature.title}
+              </h2>
+              <p class="mt-2 text-[13.5px] leading-6 text-carbon-600">{feature.text}</p>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- Welcome -->
+  <section class="wrap py-20 sm:py-24 lg:py-32">
+    <div class="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
+      <div class="reveal relative mb-6 lg:col-span-6 lg:mb-0">
+        <div class="relative overflow-hidden rounded-[2rem]">
+          <Image
+            src={sukhothaiWat}
+            alt="Ancient temple stupa reflected in a pond at Sukhothai Historical Park"
+            widths={[480, 768, 1024]}
+            sizes="(min-width: 1024px) 46vw, 100vw"
+            format="webp"
+            quality={80}
+            loading="lazy"
+            class="aspect-[4/3] w-full object-cover sm:aspect-[5/4] lg:aspect-[4/5]"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-carbon-950/65 via-transparent to-transparent" aria-hidden="true"></div>
+        </div>
+        <div class="absolute -bottom-7 left-5 right-5 rounded-2xl bg-carbon-950 p-5 text-white shadow-lift sm:left-8 sm:right-auto sm:w-[20rem]">
+          <div class="flex items-center gap-3.5">
+            <span class="icon-tile">
+              <Icon name="lucide:plane-landing" size={21} />
+            </span>
+            <div>
+              <p class="font-display text-[22px] font-bold uppercase leading-none tracking-wide">Phitsanulok Airport</p>
+              <p class="mt-1.5 text-xs text-white/55">Pickups &amp; drop-offs at PHS</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="reveal lg:col-span-6">
+        <p class="eyebrow text-signal-700">Welcome</p>
+        <h2 class="display mt-5 text-4xl sm:text-5xl lg:text-6xl">
+          A comfortable ride, <span class="text-signal-600">from airport to adventure.</span>
+        </h2>
+        <div class="prose-body mt-6">
+          <p>
+            <strong>{site.name}</strong> is a private car service based in Phitsanulok, Thailand. Whether you’ve just landed at
+            Phitsanulok Airport (PHS), need to get across town, or want to spend the day exploring the temples of
+            Sukhothai, you’ll travel in an air-conditioned sedan with a private driver.
+          </p>
+          <p>
+            Trips are arranged directly with us on LINE or by phone, and every journey is quoted for your route before
+            you book.
+          </p>
+        </div>
+
+        <ul class="mt-8 grid gap-x-6 gap-y-3 sm:grid-cols-2">
+          {
+            [
+              'Private air-conditioned sedan',
+              'Phitsanulok Airport transfers',
+              'Day trips to Sukhothai & nearby provinces',
+              'Custom trips on request',
+            ].map((item) => (
+              <li class="flex items-center gap-3 text-[14.5px] font-medium text-carbon-800">
+                <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-signal-600/10 text-signal-700">
+                  <Icon name="lucide:check" size={15} />
+                </span>
+                <span>{item}</span>
+              </li>
+            ))
+          }
+        </ul>
+
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href="/about/" class="btn btn-dark btn-sm">
+            About your ride
+            <Icon name="lucide:arrow-right" size={15} />
+          </a>
+          <a href="/contact/" class="btn btn-outline-dark btn-sm">Contact &amp; booking</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section id="services" class="scroll-mt-24 border-y border-carbon-900/[0.06] bg-bone-100 py-20 sm:py-24 lg:py-28">
+    <div class="wrap">
+      <div class="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+        <div class="reveal">
+          <p class="eyebrow text-signal-700">Services</p>
+          <h2 class="display mt-5 max-w-2xl text-4xl sm:text-5xl lg:text-6xl">How can we take you there?</h2>
+        </div>
+        <a href="/services/" class="link-arrow reveal shrink-0">
+          All services
+          <Icon name="lucide:arrow-right" size={16} />
+        </a>
+      </div>
+
+      <div class="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+        {
+          services.map((service) => (
+            <article class="reveal group relative flex flex-col rounded-2xl border border-carbon-900/[0.07] bg-bone-50 p-7 transition duration-300 hover:-translate-y-1 hover:border-signal-600/30 hover:bg-white hover:shadow-lift focus-within:ring-2 focus-within:ring-signal-500">
+              <div class="flex items-start justify-between">
+                <span class="icon-tile transition-colors duration-300 group-hover:bg-carbon-950">
+                  <Icon name={service.icon} size={22} />
+                </span>
+                <span class="font-display text-5xl font-extrabold leading-none text-carbon-900/[0.08] transition-colors duration-300 group-hover:text-signal-600/25">
+                  {service.num}
+                </span>
+              </div>
+              <h3 class="display mt-7 text-[2rem] leading-none">
+                <a href={service.href} class="after:absolute after:inset-0 after:rounded-2xl after:content-['']">
+                  {service.title}
+                </a>
+              </h3>
+              <p class="mt-3 flex-1 text-[14.5px] leading-6 text-carbon-600">{service.blurb}</p>
+              <span class="mt-6 inline-flex items-center gap-2 text-[13px] font-semibold text-carbon-950 transition-colors duration-300 group-hover:text-signal-700">
+                {service.linkLabel}
+                <Icon name="lucide:arrow-right" size={15} class="transition-transform duration-300 group-hover:translate-x-1" />
+              </span>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Destinations -->
+  <section class="wrap py-20 sm:py-24 lg:py-32">
+    <div class="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+      <div class="reveal">
+        <p class="eyebrow text-signal-700">Destinations</p>
+        <h2 class="display mt-5 max-w-2xl text-4xl sm:text-5xl lg:text-6xl">
+          Explore Phitsanulok <span class="text-signal-600">&amp; the lower North.</span>
+        </h2>
+      </div>
+      <a href="/destinations/" class="link-arrow reveal shrink-0">
+        All destinations
+        <Icon name="lucide:arrow-right" size={16} />
+      </a>
+    </div>
+
+    <div class="mt-12 grid gap-5 lg:grid-cols-2">
+      <article class="reveal group relative overflow-hidden rounded-[2rem] bg-carbon-950 text-white shadow-lift">
+        <Image
+          src={phitsBuddha}
+          alt="Historic bronze Buddha head from Phitsanulok"
+          widths={[480, 768, 1024]}
+          sizes="(min-width: 1024px) 48vw, 100vw"
+          format="webp"
+          quality={78}
+          loading="lazy"
+          class="aspect-[4/3] w-full object-cover opacity-80 transition duration-500 group-hover:scale-[1.03] group-hover:opacity-90"
+        />
+        <div class="absolute inset-0 bg-gradient-to-t from-carbon-950 via-carbon-950/55 to-transparent" aria-hidden="true"></div>
+        <div class="absolute inset-x-0 bottom-0 p-7 sm:p-9">
+          <p class="eyebrow text-signal-400">Your starting point</p>
+          <h3 class="display mt-3 text-4xl sm:text-5xl">
+            <a href="/destinations/#phitsanulok" class="after:absolute after:inset-0 after:content-['']">Phitsanulok</a>
+          </h3>
+          <p class="mt-3 max-w-md text-[14.5px] leading-6 text-white/65">
+            Temples, markets and riverside life in the heart of the lower North — with pickups at the airport, hotels
+            and addresses across the city.
+          </p>
+        </div>
+      </article>
+
+      <article class="reveal group relative overflow-hidden rounded-[2rem] bg-carbon-950 text-white shadow-lift">
+        <Image
+          src={sukhothaiSunset}
+          alt="Silhouette of Wat Mahathat at sunset in Sukhothai"
+          widths={[480, 768, 1024]}
+          sizes="(min-width: 1024px) 48vw, 100vw"
+          format="webp"
+          quality={78}
+          loading="lazy"
+          class="aspect-[4/3] w-full object-cover opacity-80 transition duration-500 group-hover:scale-[1.03] group-hover:opacity-90"
+        />
+        <div class="absolute inset-0 bg-gradient-to-t from-carbon-950 via-carbon-950/55 to-transparent" aria-hidden="true"></div>
+        <div class="absolute inset-x-0 bottom-0 p-7 sm:p-9">
+          <p class="eyebrow text-signal-400">Day trip favourite</p>
+          <h3 class="display mt-3 text-4xl sm:text-5xl">
+            <a href="/destinations/#sukhothai" class="after:absolute after:inset-0 after:content-['']">Sukhothai</a>
+          </h3>
+          <p class="mt-3 max-w-md text-[14.5px] leading-6 text-white/65">
+            Ancient ruins, Buddha statues and tranquil ponds at the UNESCO-listed Sukhothai Historical Park.
+          </p>
+        </div>
+      </article>
+    </div>
+
+    <div class="reveal mt-8 flex flex-col gap-4 rounded-2xl border border-carbon-900/[0.07] bg-white p-6 shadow-card sm:flex-row sm:items-center sm:justify-between sm:p-7">
+      <p class="text-sm font-semibold uppercase tracking-[0.16em] text-carbon-600">Also within reach</p>
+      <ul class="flex flex-wrap gap-2">
+        {
+          otherDestinations.map((destination) => (
+            <li>
+              <a
+                href={`/destinations/#${destination.slug}`}
+                class="inline-flex items-center gap-2 rounded-full border border-carbon-900/10 px-4 py-2 text-sm font-medium text-carbon-800 transition-colors hover:border-signal-600 hover:bg-signal-600 hover:text-white"
+              >
+                {destination.name}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section class="relative isolate overflow-hidden bg-carbon-950 py-20 text-white sm:py-24 lg:py-28">
+    <div class="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
+      <div class="absolute -left-32 top-10 h-96 w-96 rounded-full bg-signal-600/20 blur-[120px]"></div>
+      <div class="checker absolute right-0 top-0 h-48 w-64 text-white/[0.05] [mask-image:linear-gradient(to_bottom_left,black,transparent)]"></div>
+    </div>
+
+    <div class="wrap grid gap-12 lg:grid-cols-12 lg:gap-16">
+      <div class="reveal lg:col-span-5">
+        <p class="eyebrow text-signal-400">How it works</p>
+        <h2 class="display mt-5 text-4xl sm:text-5xl lg:text-6xl">Booking your ride is simple.</h2>
+        <p class="mt-6 max-w-md text-base leading-7 text-white/60">
+          No online forms or complicated booking systems. Just send us your plans and we’ll take care of the rest.
+        </p>
+
+        <div class="mt-8 rounded-2xl border border-white/10 bg-white/[0.04] p-6">
+          <p class="text-[11px] font-semibold uppercase tracking-[0.22em] text-signal-400">Example trips</p>
+          <ul class="mt-4 grid gap-2.5 text-[14.5px] text-white/65">
+            {
+              exampleTrips.map((trip) => (
+                <li class="flex items-start gap-2.5">
+                  <Icon name="lucide:map-pin" size={16} class="mt-0.5 shrink-0 text-signal-400" />
+                  <span>{trip}</span>
+                </li>
+              ))
+            }
+          </ul>
+          <p class="mt-4 text-sm text-white/55">Going somewhere else? Ask us — we’re happy to quote for your route.</p>
+        </div>
+      </div>
+
+      <div class="grid gap-4 lg:col-span-7">
+        {
+          steps.map((step) => (
+            <article class="reveal rounded-2xl border border-white/10 bg-white/[0.04] p-6 sm:p-8">
+              <div class="flex flex-col gap-5 sm:flex-row sm:items-start">
+                <span class="icon-tile-dark">
+                  <Icon name={step.icon} size={22} />
+                </span>
+                <div>
+                  <p class="text-[11px] font-semibold uppercase tracking-[0.22em] text-signal-400">{step.num}</p>
+                  <h3 class="display mt-2 text-3xl">{step.title}</h3>
+                  <p class="mt-3 text-[15px] leading-7 text-white/60">{step.text}</p>
+                </div>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <CtaBand
+    title="Ready to explore Phitsanulok?"
+    lead="Send us your dates and destination on LINE, give us a call or drop us an email — we’ll confirm availability and a price for your trip."
+  />
+</BaseLayout>

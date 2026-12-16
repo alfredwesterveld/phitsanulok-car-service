@@ -1,0 +1,33 @@
+{
+  "name": "Phitsanulok Car Service",
+  "tagline": "Private Transfers & Day Trips",
+  "url": "https://phitsanulok-car-service.alfredwesterveld.workers.dev",
+  "phone": "+66 00 000 0000",
+  "worker": "phitsanulok-car-service",
+  "routes": [
+    {
+      "path": "/",
+      "slug": "home"
+    },
+    {
+      "path": "/about/",
+      "slug": "about"
+    },
+    {
+      "path": "/airport-transfer/",
+      "slug": "airport-transfer"
+    },
+    {
+      "path": "/contact/",
+      "slug": "contact"
+    },
+    {
+      "path": "/destinations/",
+      "slug": "destinations"
+    },
+    {
+      "path": "/services/",
+      "slug": "services"
+    }
+  ]
+}

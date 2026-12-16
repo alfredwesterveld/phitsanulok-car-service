@@ -1,0 +1,22 @@
+{
+  "name": "Phitsanulok Car Service",
+  "short_name": "PCS",
+  "description": "Private car transfers and day trips from Phitsanulok, Thailand: airport pickups, city-to-city rides and sightseeing to Sukhothai, Phichit and beyond.",
+  "lang": "en",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#070708",
+  "theme_color": "#070708",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}

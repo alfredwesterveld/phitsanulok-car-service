@@ -1,0 +1,115 @@
+---
+import { Icon } from 'astro-icon/components';
+import Logo from './Logo.astro';
+import { site, fullAddress, navItems } from '../data/site';
+
+const year = new Date().getFullYear();
+const footerLinks = navItems.filter((item) => item.href !== '/' && item.href !== '/contact/');
+const hasAddress = Boolean(site.address.street);
+const hasPhone = Boolean(site.phone.display);
+const hasEmail = Boolean(site.email);
+---
+
+<footer class="relative overflow-hidden bg-carbon-950 text-white">
+  <div class="checker h-3 w-full text-white/10" aria-hidden="true"></div>
+
+  <div class="wrap grid gap-12 py-16 lg:grid-cols-12 lg:gap-8 lg:py-20">
+    <div class="lg:col-span-5">
+      <Logo />
+      <p class="mt-6 max-w-sm text-[15px] leading-7 text-white/55">{site.description}</p>
+      {
+        site.social.length > 0 && (
+          <div class="mt-7 flex items-center gap-3">
+            {site.social.map((social) => (
+              <a
+                href={social.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={social.label}
+                class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/15 text-white/65 transition hover:border-white hover:bg-white hover:text-carbon-950"
+              >
+                <Icon name={social.icon} size={17} />
+              </a>
+            ))}
+          </div>
+        )
+      }
+    </div>
+
+    <div class="lg:col-span-3">
+      <h2 class="text-[11px] font-semibold uppercase tracking-[0.24em] text-white/60">Menu</h2>
+      <ul class="mt-5 grid gap-2.5 text-[14.5px]">
+        {
+          footerLinks.map((item) => (
+            <li>
+              <a href={item.href} class="text-white/65 transition-colors hover:text-white">
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <div class="lg:col-span-4">
+      <h2 class="text-[11px] font-semibold uppercase tracking-[0.24em] text-white/60">Contact</h2>
+      <ul class="mt-5 grid gap-4 text-[14.5px] leading-6">
+        {
+          hasAddress && (
+            <li class="flex gap-3">
+              <Icon name="lucide:map-pin" size={17} class="mt-1 shrink-0 text-signal-400" />
+              <a href={site.maps} target="_blank" rel="noopener noreferrer" class="text-white/65 transition-colors hover:text-white">
+                {site.address.street}<br />
+                {site.address.postalCode} {site.address.city}
+              </a>
+            </li>
+          )
+        }
+        {
+          hasPhone && (
+            <li class="flex gap-3">
+              <Icon name="lucide:phone" size={17} class="mt-1 shrink-0 text-signal-400" />
+              <span class="text-white/65">
+                <a href={site.phone.href} class="transition-colors hover:text-white">{site.phone.display}</a>
+                {site.mobile.display && (
+                  <>
+                    <br />
+                    <span class="text-white/60">Mobile:</span>{' '}
+                    <a href={site.mobile.href} class="transition-colors hover:text-white">{site.mobile.display}</a>
+                  </>
+                )}
+              </span>
+            </li>
+          )
+        }
+        {
+          site.line.display && (
+            <li class="flex gap-3">
+              <Icon name="lucide:message-circle" size={17} class="mt-1 shrink-0 text-signal-400" />
+              <span class="text-white/65">
+                <span class="text-white/60">LINE:</span> {site.line.display}
+              </span>
+            </li>
+          )
+        }
+        {
+          hasEmail && (
+            <li class="flex gap-3">
+              <Icon name="lucide:mail" size={17} class="mt-1 shrink-0 text-signal-400" />
+              <a href={`mailto:${site.email}`} class="break-all text-white/65 transition-colors hover:text-white">
+                {site.email}
+              </a>
+            </li>
+          )
+        }
+      </ul>
+    </div>
+  </div>
+
+  <div class="border-t border-white/10">
+    <div class="wrap flex flex-col gap-2 py-6 text-xs text-white/60 sm:flex-row sm:items-center sm:justify-between">
+      <p>© {year} {site.name} · All rights reserved</p>
+      <p>{hasAddress ? fullAddress : new URL(site.url).hostname}</p>
+    </div>
+  </div>
+</footer>

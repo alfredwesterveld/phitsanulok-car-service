@@ -28,6 +28,30 @@
     {
       "path": "/services/",
       "slug": "services"
+    },
+    {
+      "path": "/th/",
+      "slug": "th"
+    },
+    {
+      "path": "/th/about/",
+      "slug": "th-about"
+    },
+    {
+      "path": "/th/airport-transfer/",
+      "slug": "th-airport-transfer"
+    },
+    {
+      "path": "/th/contact/",
+      "slug": "th-contact"
+    },
+    {
+      "path": "/th/destinations/",
+      "slug": "th-destinations"
+    },
+    {
+      "path": "/th/services/",
+      "slug": "th-services"
     }
   ]
 }

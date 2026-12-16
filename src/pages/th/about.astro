@@ -1,0 +1,200 @@
+---
+import { Image } from 'astro:assets';
+import { Icon } from 'astro-icon/components';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { siteTh, faqsTh } from '../../data/th';
+import roadTrip from '../../assets/images/road-trip.jpg';
+import thaiRoad from '../../assets/images/thai-road.jpg';
+
+const site = siteTh;
+
+const vehicleDetails = [
+  { icon: 'lucide:car-front', label: 'ประเภทรถ', value: 'รถเก๋งปรับอากาศ' },
+  { icon: 'lucide:users', label: 'บริการส่วนตัว', value: 'สำหรับคุณและกลุ่มของคุณโดยเฉพาะ' },
+  { icon: 'lucide:map-pin', label: 'ตั้งอยู่ที่', value: 'พิษณุโลก ประเทศไทย' },
+  { icon: 'lucide:luggage', label: 'ผู้โดยสารและกระเป๋า', value: 'ยืนยันเมื่อคุณสอบถาม' },
+  { icon: 'lucide:message-circle', label: 'การจอง', value: 'โดยตรงทาง LINE โทร หรืออีเมล' },
+  { icon: 'lucide:badge-check', label: 'ราคา', value: 'เสนอและตกลงก่อนการเดินทาง' },
+];
+---
+
+<BaseLayout
+  lang="th"
+  title="เกี่ยวกับเรา | คนขับรถส่วนตัวและรถเก๋งปรับอากาศในพิษณุโลก"
+  description="รู้จัก Phitsanulok Car Service: คนขับรถส่วนตัวในพื้นที่พิษณุโลก ประเทศไทย ให้บริการรับส่งสนามบินและเที่ยววันเดียวด้วยรถเก๋งปรับอากาศ จองทาง LINE โทร หรืออีเมล"
+>
+  <PageHero
+    lang="th"
+    eyebrow="เกี่ยวกับเรา"
+    title="คนขับรถส่วนตัวของคุณในพิษณุโลก"
+    lead="บริการรถยนต์ส่วนตัวที่เน้นการเดินทางสบาย ๆ สื่อสารชัดเจน และจัดทริปตามความต้องการของคุณ"
+  />
+
+  <!-- Story -->
+  <section class="wrap py-16 sm:py-20 lg:py-28">
+    <div class="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
+      <div class="reveal relative lg:col-span-6">
+        <div class="relative overflow-hidden rounded-[2rem] shadow-lift">
+          <Image
+            src={roadTrip}
+            alt="ถนนสองข้างทางเต็มไปด้วยต้นไม้ในประเทศไทย เส้นทางวิวสวยที่คุณจะได้สัมผัสในทริปวันเดียว"
+            widths={[480, 768, 1023]}
+            sizes="(min-width: 1024px) 46vw, 100vw"
+            format="webp"
+            quality={80}
+            loading="lazy"
+            class="aspect-[4/3] w-full object-cover sm:aspect-[5/4]"
+          />
+        </div>
+        <div class="absolute -bottom-7 left-5 right-5 rounded-2xl bg-carbon-950 p-5 text-white shadow-lift sm:left-8 sm:right-auto sm:w-[19rem]">
+          <div class="flex items-center gap-3.5">
+            <span class="icon-tile">
+              <Icon name="lucide:map-pin" size={21} />
+            </span>
+            <div>
+              <p class="font-display text-[22px] font-bold leading-tight tracking-wide">อยู่ในพิษณุโลก</p>
+              <p class="mt-1.5 text-xs text-white/55">รับส่งและเที่ยววันเดียวในภาคเหนือตอนล่าง</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="reveal mt-6 lg:col-span-6 lg:mt-0">
+        <p class="eyebrow text-signal-700">เรื่องราวของเรา</p>
+        <h2 class="display mt-5 text-4xl sm:text-5xl lg:text-6xl">
+          บริการท้องถิ่น <span class="text-signal-600">ด้วยความเป็นกันเอง</span>
+        </h2>
+        <div class="prose-body mt-6">
+          <p>
+            <strong>{site.name}</strong> คือบริการรถยนต์ส่วนตัวที่ดำเนินการโดยคนขับในพื้นที่พิษณุโลก เราทำให้ทุกอย่าง
+            เรียบง่าย: รถเก๋งปรับอากาศสบาย ๆ คันเดียว ทริปส่วนตัวสำหรับคุณและกลุ่มของคุณ และจองโดยตรงทาง LINE หรือโทรศัพท์
+          </p>
+          <p>
+            ไม่ว่าคุณจะต้องการรถไปรับที่สนามบินพิษณุโลก (PHS) เดินทางในเมือง หรือเที่ยวอุทยานประวัติศาสตร์สุโขทัยทั้งวัน
+            คุณจะรู้ล่วงหน้าว่าต้องเจออะไรบ้าง เรายืนยันรถว่างและตกลงราคากับคุณก่อนการเดินทางทุกครั้ง
+          </p>
+        </div>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href="/th/contact/" class="btn btn-primary btn-sm">
+            ติดต่อเรา
+            <Icon name="lucide:arrow-right" size={15} />
+          </a>
+          <a href="/th/services/" class="btn btn-outline-dark btn-sm">ดูบริการ</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Your ride -->
+  <section class="relative isolate overflow-hidden bg-carbon-950 py-20 text-white sm:py-24 lg:py-28">
+    <div class="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
+      <div class="absolute -left-32 top-10 h-96 w-96 rounded-full bg-signal-600/25 blur-[120px]"></div>
+      <div class="checker absolute right-0 top-0 h-48 w-64 text-white/[0.05] [mask-image:linear-gradient(to_bottom_left,black,transparent)]"></div>
+    </div>
+
+    <div class="wrap grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
+      <div class="reveal lg:col-span-6">
+        <p class="eyebrow text-signal-400">รถของคุณ</p>
+        <h2 class="display mt-5 text-4xl sm:text-5xl lg:text-6xl">
+          สะดวกสบาย เป็นส่วนตัว <span class="text-signal-400">และปรับอากาศ</span>
+        </h2>
+        <div class="mt-6 max-w-xl space-y-4 text-base leading-7 text-white/65">
+          <p>
+            คุณจะเดินทางด้วยรถเก๋งปรับอากาศสำหรับคุณและกลุ่มของคุณโดยเฉพาะ ไม่ต้องแชร์กับคนแปลกหน้า
+            และไม่มีตารางรถประจำทางให้ต้องกังวล คนขับจะไปรับคุณตามสถานที่และเวลาที่ตกลง แล้วพาคุณตรงไปยังจุดหมาย
+          </p>
+          <p>
+            ต้องพากระเป๋าเดินทาง รถเข็นเด็ก หรือสัมภาระเพิ่มใช่ไหม? บอกจำนวนผู้โดยสารและกระเป๋าตอนสอบถาม
+            แล้วเราจะยืนยันว่ารถเหมาะกับกลุ่มของคุณก่อนการจอง
+          </p>
+        </div>
+        <div class="mt-8">
+          <div class="relative overflow-hidden rounded-[2rem] shadow-lift">
+            <Image
+              src={thaiRoad}
+              alt="ถนนลาดยางเงียบ ๆ คดเคี้ยวผ่านเนินเขาสีเขียวในประเทศไทย"
+              widths={[480, 768, 1024]}
+              sizes="(min-width: 1024px) 46vw, 100vw"
+              format="webp"
+              quality={80}
+              loading="lazy"
+              class="aspect-[16/9] w-full object-cover"
+            />
+          </div>
+        </div>
+      </div>
+
+      <div class="reveal lg:col-span-6">
+        <div class="rounded-[2rem] border border-white/10 bg-white/[0.04] p-7 sm:p-9">
+          <p class="text-[11px] font-semibold uppercase tracking-[0.12em] text-signal-400">ภาพรวม</p>
+          <h3 class="display mt-3 text-3xl sm:text-4xl">รถและบริการโดยสรุป</h3>
+          <dl class="mt-7 grid gap-5">
+            {
+              vehicleDetails.map((detail) => (
+                <div class="flex items-start gap-4 border-b border-white/10 pb-5 last:border-b-0 last:pb-0">
+                  <span class="icon-tile-dark h-10 w-10 rounded-lg">
+                    <Icon name={detail.icon} size={18} />
+                  </span>
+                  <div>
+                    <dt class="text-[11px] font-semibold uppercase tracking-[0.1em] text-white/60">{detail.label}</dt>
+                    <dd class="mt-1 text-[15px] font-medium leading-6 text-white">{detail.value}</dd>
+                  </div>
+                </div>
+              ))
+            }
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="wrap scroll-mt-28 py-20 sm:py-24 lg:py-28">
+    <div class="grid gap-10 lg:grid-cols-12 lg:gap-16">
+      <div class="reveal lg:col-span-5">
+        <p class="eyebrow text-signal-700">คำถามที่พบบ่อย</p>
+        <h2 class="display mt-5 text-4xl sm:text-5xl lg:text-6xl">ข้อสงสัย <span class="text-signal-600">มีคำตอบ</span></h2>
+        <p class="mt-6 max-w-md text-base leading-7 text-carbon-600">
+          ไม่พบสิ่งที่ต้องการใช่ไหม? ส่งข้อความหาเราทาง LINE หรือโทรหาเรา เรายินดีช่วยเหลือ
+        </p>
+        <div class="mt-7 flex flex-wrap gap-3">
+          {
+            site.phone.display && (
+              <a href={site.phone.href} class="btn btn-primary btn-sm">
+                <Icon name="lucide:phone" size={15} />
+                โทร {site.phone.display}
+              </a>
+            )
+          }
+          <a href="/th/contact/" class="btn btn-outline-dark btn-sm">ติดต่อเรา</a>
+        </div>
+      </div>
+      <div class="reveal lg:col-span-7">
+        <div class="grid gap-3">
+          {
+            faqsTh.map((faq) => (
+              <details class="group rounded-2xl border border-carbon-900/[0.08] bg-white p-6 shadow-card open:border-signal-600/30">
+                <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-display text-[1.4rem] font-bold leading-snug tracking-wide text-carbon-950 [&::-webkit-details-marker]:hidden">
+                  <span>{faq.question}</span>
+                  <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-signal-600/10 text-signal-700 transition-transform duration-200 group-open:rotate-45">
+                    <Icon name="lucide:plus" size={16} />
+                  </span>
+                </summary>
+                <p class="mt-4 text-[15px] leading-7 text-carbon-600">{faq.answer}</p>
+              </details>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand
+    lang="th"
+    eyebrow="พร้อมเมื่อคุณพร้อม"
+    title="ให้เราพาคุณไปถึงจุดหมาย"
+    lead="ส่งรายละเอียดการเดินทางมาทาง LINE โทร หรืออีเมล แล้วเราจะยืนยันรถว่างและราคาให้"
+  />
+</BaseLayout>

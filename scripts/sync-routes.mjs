@@ -24,7 +24,7 @@ const routes = files
   .map((name) => {
     const clean = name === 'index' ? '' : name.replace(/\/index$/, '');
     const route = clean ? `/${clean}/` : '/';
-    const slug = clean ? clean.split('/').pop() : 'home';
+    const slug = clean ? clean.replaceAll('/', '-') : 'home';
     return { path: route, slug };
   })
   .sort((a, b) => (a.path === '/' ? -1 : b.path === '/' ? 1 : a.path.localeCompare(b.path)));

@@ -1,0 +1,176 @@
+---
+import { Icon } from 'astro-icon/components';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { siteTh, bookingChecklistTh } from '../../data/th';
+
+const site = siteTh;
+const mailHref = `mailto:${site.email}?subject=${encodeURIComponent('สอบถามการเดินทาง')}`;
+
+const quickLinks = [
+  {
+    icon: 'lucide:plane-landing',
+    title: 'รับส่งสนามบิน',
+    text: 'แจ้งหมายเลขเที่ยวบิน เพื่อให้เราวางแผนรับคุณที่สนามบินพิษณุโลก (PHS)',
+    href: '/th/airport-transfer/',
+    linkLabel: 'รับส่งสนามบิน',
+  },
+  {
+    icon: 'lucide:landmark',
+    title: 'เที่ยววันเดียว',
+    text: 'บอกเราว่าคุณอยากไปที่ไหนและอยากอยู่นานแค่ไหน เราจะช่วยวางเส้นทาง',
+    href: '/th/destinations/',
+    linkLabel: 'จุดหมายปลายทาง',
+  },
+  {
+    icon: 'lucide:circle-help',
+    title: 'คำถามที่พบบ่อย',
+    text: 'ดูคำตอบเรื่องการจอง ราคา จุดรับ และกระเป๋าเดินทาง',
+    href: '/th/about/#faq',
+    linkLabel: 'อ่านคำถามที่พบบ่อย',
+  },
+];
+---
+
+<BaseLayout
+  lang="th"
+  title="ติดต่อและจอง | Phitsanulok Car Service"
+  description="ติดต่อ Phitsanulok Car Service เพื่อจองรถรับส่งส่วนตัวหรือเที่ยววันเดียวในพิษณุโลก ประเทศไทย ส่งข้อความทาง LINE โทร หรืออีเมลพร้อมวันเดินทาง จุดรับ และจุดหมาย"
+>
+  <PageHero
+    lang="th"
+    eyebrow="ติดต่อ"
+    title="ติดต่อและจอง"
+    lead="บอกวันเดินทาง จุดรับ และจุดหมาย แล้วเราจะยืนยันรถว่างและราคาให้คุณ"
+  />
+
+  <!-- Contact cards -->
+  <section class="wrap py-16 sm:py-20 lg:py-24">
+    <div class="grid gap-5 lg:grid-cols-12">
+      <!-- Phone -->
+      <article class="reveal relative min-w-0 overflow-hidden rounded-[2rem] bg-carbon-950 p-7 text-white shadow-lift sm:p-9 lg:col-span-6">
+        <div class="pointer-events-none absolute inset-0" aria-hidden="true">
+          <div class="absolute -right-20 -top-20 h-64 w-64 rounded-full bg-signal-600/25 blur-[100px]"></div>
+          <div class="checker absolute -bottom-5 right-5 h-32 w-48 rotate-[-8deg] text-white/[0.06]"></div>
+        </div>
+        <div class="relative">
+          <span class="icon-tile"><Icon name="lucide:phone" size={22} /></span>
+          <p class="eyebrow mt-7 text-signal-400">โทรหรือส่งข้อความ</p>
+          <h2 class="display mt-4 text-4xl leading-none [overflow-wrap:anywhere] sm:text-5xl">
+            <a href={site.phone.href} class="transition-colors hover:text-signal-400">{site.phone.display}</a>
+          </h2>
+          <p class="mt-4 max-w-md text-[15px] leading-7 text-white/60">
+            โทรหาเราพร้อมรายละเอียดการเดินทาง หรือบันทึกเบอร์ไว้แล้วส่งข้อความมาได้เลย
+          </p>
+        </div>
+      </article>
+
+      <!-- LINE -->
+      <article class="reveal relative min-w-0 overflow-hidden rounded-[2rem] bg-signal-600 p-7 text-white shadow-lift sm:p-9 lg:col-span-6">
+        <div class="pointer-events-none absolute inset-0" aria-hidden="true">
+          <div class="absolute -right-16 -top-16 h-56 w-56 rounded-full bg-white/10 blur-[80px]"></div>
+          <div class="checker absolute -bottom-5 right-5 h-32 w-48 rotate-[-8deg] text-white/[0.08]"></div>
+        </div>
+        <div class="relative">
+          <span class="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-white/15 text-white ring-1 ring-white/20">
+            <Icon name="lucide:message-circle" size={22} />
+          </span>
+          <p class="eyebrow mt-7 text-white/80">LINE</p>
+          <h2 class="display mt-4 text-4xl leading-none [overflow-wrap:anywhere] sm:text-5xl">{site.line.display}</h2>
+          <p class="mt-4 max-w-md text-[15px] leading-7 text-white/80">
+            ช่องทางที่สะดวกที่สุดในประเทศไทย เพิ่มเราเป็นเพื่อนใน LINE แล้วส่งวันเดินทาง จุดรับ และจุดหมายมาให้เรา
+          </p>
+        </div>
+      </article>
+
+      <!-- Email -->
+      <article class="reveal flex min-w-0 flex-col rounded-[2rem] border border-carbon-900/[0.07] bg-white p-7 shadow-card sm:p-9 lg:col-span-12">
+        <div class="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
+          <div class="min-w-0">
+            <span class="icon-tile"><Icon name="lucide:mail" size={22} /></span>
+            <p class="eyebrow mt-7 text-signal-700">อีเมล</p>
+            <h2 class="display mt-4 text-[1.65rem] leading-tight [overflow-wrap:anywhere] sm:text-5xl lg:text-[2.6rem]">
+              <a href={mailHref} class="transition-colors hover:text-signal-600">{site.email}</a>
+            </h2>
+            <p class="mt-4 max-w-xl text-[15px] leading-7 text-carbon-600">
+              สะดวกส่งอีเมลใช่ไหม? ส่งวันเดินทาง จุดรับ จุดหมาย และจำนวนผู้เดินทางมาให้เรา
+              แล้วเราจะตอบกลับพร้อมรถว่างและราคา
+            </p>
+          </div>
+          <a href={mailHref} class="btn btn-dark btn-sm shrink-0 self-start lg:self-center">
+            <Icon name="lucide:mail" size={15} />
+            ส่งอีเมล
+          </a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- What to send -->
+  <section class="border-y border-carbon-900/[0.06] bg-bone-100 py-20 sm:py-24">
+    <div class="wrap grid gap-10 lg:grid-cols-12 lg:gap-16">
+      <div class="reveal lg:col-span-5">
+        <p class="eyebrow text-signal-700">การจอง</p>
+        <h2 class="display mt-5 text-4xl sm:text-5xl lg:text-6xl">
+          สิ่งที่ควรเขียน <span class="text-signal-600">ในข้อความของคุณ</span>
+        </h2>
+        <p class="mt-6 max-w-md text-base leading-7 text-carbon-600">
+          ยิ่งคุณบอกรายละเอียดมากเท่าไหร่ เราก็ยิ่งยืนยันรถว่างและเสนอราคาให้เร็วขึ้นเท่านั้น
+          คัดลอกรายการนี้แล้วกรอกตอนส่งข้อความหาเราได้เลย
+        </p>
+        <div class="mt-8 rounded-2xl border-l-4 border-signal-600 bg-white p-6 shadow-card">
+          <p class="font-display text-2xl font-bold leading-snug text-carbon-950 sm:text-[1.6rem]">
+            ไม่ต้องกรอกแบบฟอร์ม ไม่ต้องสมัครสมาชิก — <span class="text-signal-600">แค่ส่งข้อความหาเรา</span>
+          </p>
+          <p class="mt-2 text-sm leading-6 text-carbon-600">
+            เราจะยืนยันรถว่างและตกลงราคากับคุณก่อนการเดินทาง
+          </p>
+        </div>
+      </div>
+
+      <div class="reveal lg:col-span-7">
+        <ol class="grid gap-4">
+          {
+            bookingChecklistTh.map((item, index) => (
+              <li class="flex items-start gap-4 rounded-2xl border border-carbon-900/[0.07] bg-white p-5 shadow-card sm:p-6">
+                <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-signal-600 font-display text-lg font-bold text-white">
+                  {index + 1}
+                </span>
+                <span class="pt-1 text-[15.5px] font-medium leading-6 text-carbon-800">{item}</span>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- Good to know -->
+  <section class="wrap py-16 sm:py-20">
+    <div class="grid gap-5 md:grid-cols-3">
+      {
+        quickLinks.map((item) => (
+          <article class="reveal flex flex-col rounded-[2rem] border border-carbon-900/[0.07] bg-white p-7 shadow-card">
+            <span class="icon-tile">
+              <Icon name={item.icon} size={22} />
+            </span>
+            <h2 class="display mt-6 text-[1.8rem] leading-tight">{item.title}</h2>
+            <p class="mt-3 flex-1 text-[14.5px] leading-7 text-carbon-600">{item.text}</p>
+            <a href={item.href} class="link-arrow mt-6">
+              {item.linkLabel}
+              <Icon name="lucide:arrow-right" size={15} />
+            </a>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <CtaBand
+    lang="th"
+    eyebrow="พร้อมจองแล้วใช่ไหม?"
+    title="ส่งรายละเอียดการเดินทางมาให้เรา"
+    lead={`ส่งข้อความหาเราทาง LINE ที่ ${site.line.display} โทร ${site.phone.display} หรืออีเมล ${site.email} เราจะยืนยันรถว่างและราคาสำหรับทริปของคุณ`}
+  />
+</BaseLayout>

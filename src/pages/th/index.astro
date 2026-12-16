@@ -1,0 +1,408 @@
+---
+import { Image } from 'astro:assets';
+import { Icon } from 'astro-icon/components';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { siteTh, servicesTh, destinationsTh } from '../../data/th';
+import hero from '../../assets/images/hero-sukhothai.jpg';
+import sukhothaiWat from '../../assets/images/sukhothai-wat.jpg';
+import sukhothaiSunset from '../../assets/images/sukhothai-sunset.jpg';
+import phitsBuddha from '../../assets/images/phitsanulok-buddha.jpg';
+
+const site = siteTh;
+
+const features = [
+  {
+    icon: 'lucide:plane-landing',
+    title: 'รับส่งสนามบิน',
+    text: 'รับและส่งที่สนามบินพิษณุโลก (PHS)',
+  },
+  {
+    icon: 'lucide:car-front',
+    title: 'รถเก๋งส่วนตัว',
+    text: 'รถปรับอากาศสำหรับคุณและกลุ่มของคุณโดยเฉพาะ',
+  },
+  {
+    icon: 'lucide:landmark',
+    title: 'เที่ยววันเดียว',
+    text: 'สุโขทัยและจังหวัดใกล้เคียงในจังหวะของคุณเอง',
+  },
+  {
+    icon: 'lucide:message-circle',
+    title: 'จองง่าย',
+    text: 'ติดต่อจองโดยตรงผ่าน LINE หรือโทรศัพท์',
+  },
+];
+
+const steps = [
+  {
+    num: '01',
+    icon: 'lucide:send',
+    title: 'ส่งรายละเอียดการเดินทาง',
+    text: 'ส่งข้อความหาเราทาง LINE โทร หรืออีเมล พร้อมวันที่ จุดรับ จุดหมาย และจำนวนผู้โดยสาร',
+  },
+  {
+    num: '02',
+    icon: 'lucide:badge-check',
+    title: 'รับใบเสนอราคาและยืนยัน',
+    text: 'เราจะยืนยันรถว่างและตกลงราคากับคุณก่อนการจอง',
+  },
+  {
+    num: '03',
+    icon: 'lucide:car-front',
+    title: 'เดินทางสบาย ๆ',
+    text: 'คนขับจะไปรับคุณตามสถานที่และเวลาที่ตกลง แล้วพาคุณไปถึงจุดหมายอย่างสะดวกสบาย',
+  },
+];
+
+const exampleTrips = [
+  'สนามบินพิษณุโลก (PHS) ↔ ตัวเมืองพิษณุโลก',
+  'พิษณุโลก ↔ อุทยานประวัติศาสตร์สุโขทัย',
+  'พิษณุโลก ↔ พิจิตร',
+  'พิษณุโลก ↔ อุตรดิตถ์',
+  'พิษณุโลก ↔ กำแพงเพชร',
+  'พิษณุโลก ↔ เพชรบูรณ์',
+];
+
+const otherDestinations = destinationsTh.filter((d) => !['phitsanulok', 'sukhothai'].includes(d.slug));
+---
+
+<BaseLayout
+  lang="th"
+  title="Phitsanulok Car Service | รถรับส่งส่วนตัวและเที่ยววันเดียวในพิษณุโลก"
+  description="บริการรถรับส่งส่วนตัวด้วยรถปรับอากาศและเที่ยววันเดียวจากพิษณุโลก ประเทศไทย รับส่งสนามบินพิษณุโลก (PHS) รับส่งในเมือง และเที่ยวชมสุโขทัย พิจิตร อุตรดิตถ์ และจังหวัดใกล้เคียง"
+>
+  <!-- Hero -->
+  <section class="relative isolate overflow-hidden bg-carbon-950 text-white">
+    <div class="absolute inset-0 -z-20">
+      <Image
+        src={hero}
+        alt=""
+        widths={[640, 960, 1280, 1600, 2000, 2400]}
+        sizes="100vw"
+        format="webp"
+        quality={78}
+        loading="eager"
+        fetchpriority="high"
+        class="h-full w-full object-cover object-[62%_center] opacity-75"
+      />
+    </div>
+    <div class="absolute inset-0 -z-10 bg-gradient-to-r from-carbon-950 via-carbon-950/88 to-carbon-950/25" aria-hidden="true"></div>
+    <div class="absolute inset-0 -z-10 bg-gradient-to-t from-carbon-950 via-transparent to-carbon-950/45" aria-hidden="true"></div>
+    <div class="pointer-events-none absolute right-0 top-0 -z-10 h-40 w-56 text-white/[0.05] checker" aria-hidden="true"></div>
+
+    <div class="wrap relative pb-36 pt-16 sm:pt-20 lg:pb-48 lg:pt-28">
+      <p class="eyebrow text-signal-400">บริการรถยนต์ส่วนตัว · พิษณุโลก ประเทศไทย</p>
+      <h1 class="display mt-6 max-w-4xl text-[3.25rem] leading-[0.88] sm:text-6xl lg:text-7xl xl:text-[5.5rem]">
+        คนขับรถส่วนตัวของคุณใน <span class="text-signal-400">พิษณุโลก</span>
+      </h1>
+      <p class="mt-7 max-w-xl text-base leading-8 text-white/70 sm:text-lg sm:leading-8">
+        รถเก๋งปรับอากาศสบาย ๆ พร้อมคนขับในพื้นที่ เรารับคุณที่สนามบินพิษณุโลก (PHS) พาเที่ยวในเมือง หรือพาไปเที่ยว
+        วันเดียวที่สุโขทัยและจังหวัดใกล้เคียง
+      </p>
+      <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+        {
+          site.phone.display && (
+            <a href={site.phone.href} class="btn btn-primary">
+              <Icon name="lucide:phone" size={16} />
+              โทร {site.phone.display}
+            </a>
+          )
+        }
+        <a href="/th/contact/" class="btn btn-outline-light">
+          วางแผนการเดินทาง
+          <Icon name="lucide:arrow-right" size={16} />
+        </a>
+      </div>
+      <p class="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-white/60">
+        <span class="inline-flex items-center gap-2">
+          <Icon name="lucide:message-circle" size={15} class="text-signal-400" />
+          LINE: {site.line.display}
+        </span>
+        <span class="inline-flex items-center gap-2">
+          <Icon name="lucide:mail" size={15} class="text-signal-400" />
+          {site.email}
+        </span>
+      </p>
+    </div>
+  </section>
+
+  <!-- Feature strip -->
+  <section class="relative z-10 -mt-20 lg:-mt-24" aria-label={`ทำไมต้องเลือก ${site.name}`}>
+    <div class="wrap grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {
+        features.map((feature) => (
+          <div class="reveal flex gap-4 rounded-2xl border border-carbon-900/[0.06] bg-white p-5 shadow-card">
+            <span class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-signal-600 text-white">
+              <Icon name={feature.icon} size={20} />
+            </span>
+            <div>
+              <h2 class="font-display text-[22px] font-bold leading-tight tracking-wide text-carbon-950">
+                {feature.title}
+              </h2>
+              <p class="mt-2 text-[13.5px] leading-6 text-carbon-600">{feature.text}</p>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- Welcome -->
+  <section class="wrap py-20 sm:py-24 lg:py-32">
+    <div class="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
+      <div class="reveal relative mb-6 lg:col-span-6 lg:mb-0">
+        <div class="relative overflow-hidden rounded-[2rem]">
+          <Image
+            src={sukhothaiWat}
+            alt="เจดีย์โบราณสะท้อนในสระน้ำที่อุทยานประวัติศาสตร์สุโขทัย"
+            widths={[480, 768, 1024]}
+            sizes="(min-width: 1024px) 46vw, 100vw"
+            format="webp"
+            quality={80}
+            loading="lazy"
+            class="aspect-[4/3] w-full object-cover sm:aspect-[5/4] lg:aspect-[4/5]"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-carbon-950/65 via-transparent to-transparent" aria-hidden="true"></div>
+        </div>
+        <div class="absolute -bottom-7 left-5 right-5 rounded-2xl bg-carbon-950 p-5 text-white shadow-lift sm:left-8 sm:right-auto sm:w-[20rem]">
+          <div class="flex items-center gap-3.5">
+            <span class="icon-tile">
+              <Icon name="lucide:plane-landing" size={21} />
+            </span>
+            <div>
+              <p class="font-display text-[22px] font-bold leading-tight tracking-wide">สนามบินพิษณุโลก</p>
+              <p class="mt-1.5 text-xs text-white/55">รับและส่งที่สนามบิน PHS</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="reveal lg:col-span-6">
+        <p class="eyebrow text-signal-700">ยินดีต้อนรับ</p>
+        <h2 class="display mt-5 text-4xl sm:text-5xl lg:text-6xl">
+          นั่งสบายตลอดทาง <span class="text-signal-600">จากสนามบินสู่จุดหมาย</span>
+        </h2>
+        <div class="prose-body mt-6">
+          <p>
+            <strong>{site.name}</strong> คือบริการรถยนต์ส่วนตัวในพิษณุโลก ประเทศไทย ไม่ว่าคุณจะเพิ่งลงจากเครื่องที่สนามบิน
+            พิษณุโลก (PHS) ต้องการเดินทางในเมือง หรืออยากใช้เวลาทั้งวันเที่ยวชมวัดต่าง ๆ ที่สุโขทัย คุณจะเดินทางด้วยรถเก๋ง
+            ปรับอากาศพร้อมคนขับส่วนตัว
+          </p>
+          <p>
+            คุณสามารถติดต่อจองการเดินทางกับเราได้โดยตรงทาง LINE หรือโทรศัพท์ และเราจะเสนอราคาตามเส้นทางให้คุณก่อนการจองทุกครั้ง
+          </p>
+        </div>
+
+        <ul class="mt-8 grid gap-x-6 gap-y-3 sm:grid-cols-2">
+          {
+            [
+              'รถเก๋งส่วนตัวปรับอากาศ',
+              'รับส่งสนามบินพิษณุโลก',
+              'เที่ยววันเดียวสุโขทัยและจังหวัดใกล้เคียง',
+              'ทริปตามต้องการ',
+            ].map((item) => (
+              <li class="flex items-center gap-3 text-[14.5px] font-medium text-carbon-800">
+                <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-signal-600/10 text-signal-700">
+                  <Icon name="lucide:check" size={15} />
+                </span>
+                <span>{item}</span>
+              </li>
+            ))
+          }
+        </ul>
+
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href="/th/about/" class="btn btn-dark btn-sm">
+            เกี่ยวกับรถของเรา
+            <Icon name="lucide:arrow-right" size={15} />
+          </a>
+          <a href="/th/contact/" class="btn btn-outline-dark btn-sm">ติดต่อและจอง</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section id="services" class="scroll-mt-24 border-y border-carbon-900/[0.06] bg-bone-100 py-20 sm:py-24 lg:py-28">
+    <div class="wrap">
+      <div class="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+        <div class="reveal">
+          <p class="eyebrow text-signal-700">บริการ</p>
+          <h2 class="display mt-5 max-w-2xl text-4xl sm:text-5xl lg:text-6xl">ให้เราพาคุณไปที่ไหนดี?</h2>
+        </div>
+        <a href="/th/services/" class="link-arrow reveal shrink-0">
+          ดูบริการทั้งหมด
+          <Icon name="lucide:arrow-right" size={16} />
+        </a>
+      </div>
+
+      <div class="mt-12 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+        {
+          servicesTh.map((service) => (
+            <article class="reveal group relative flex flex-col rounded-2xl border border-carbon-900/[0.07] bg-bone-50 p-7 transition duration-300 hover:-translate-y-1 hover:border-signal-600/30 hover:bg-white hover:shadow-lift focus-within:ring-2 focus-within:ring-signal-500">
+              <div class="flex items-start justify-between">
+                <span class="icon-tile transition-colors duration-300 group-hover:bg-carbon-950">
+                  <Icon name={service.icon} size={22} />
+                </span>
+                <span class="font-display text-5xl font-extrabold leading-none text-carbon-900/[0.08] transition-colors duration-300 group-hover:text-signal-600/25">
+                  {service.num}
+                </span>
+              </div>
+              <h3 class="display mt-7 text-[1.8rem] leading-tight">
+                <a href={service.href} class="after:absolute after:inset-0 after:rounded-2xl after:content-['']">
+                  {service.title}
+                </a>
+              </h3>
+              <p class="mt-3 flex-1 text-[14.5px] leading-7 text-carbon-600">{service.blurb}</p>
+              <span class="mt-6 inline-flex items-center gap-2 text-[13px] font-semibold text-carbon-950 transition-colors duration-300 group-hover:text-signal-700">
+                {service.linkLabel}
+                <Icon name="lucide:arrow-right" size={15} class="transition-transform duration-300 group-hover:translate-x-1" />
+              </span>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Destinations -->
+  <section class="wrap py-20 sm:py-24 lg:py-32">
+    <div class="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+      <div class="reveal">
+        <p class="eyebrow text-signal-700">จุดหมายปลายทาง</p>
+        <h2 class="display mt-5 max-w-2xl text-4xl sm:text-5xl lg:text-6xl">
+          สำรวจพิษณุโลก <span class="text-signal-600">และภาคเหนือตอนล่าง</span>
+        </h2>
+      </div>
+      <a href="/th/destinations/" class="link-arrow reveal shrink-0">
+        ดูจุดหมายทั้งหมด
+        <Icon name="lucide:arrow-right" size={16} />
+      </a>
+    </div>
+
+    <div class="mt-12 grid gap-5 lg:grid-cols-2">
+      <article class="reveal group relative overflow-hidden rounded-[2rem] bg-carbon-950 text-white shadow-lift">
+        <Image
+          src={phitsBuddha}
+          alt="เศียรพระพุทธรูปสำริดโบราณจากพิษณุโลก"
+          widths={[480, 768, 1024]}
+          sizes="(min-width: 1024px) 48vw, 100vw"
+          format="webp"
+          quality={78}
+          loading="lazy"
+          class="aspect-[4/3] w-full object-cover opacity-80 transition duration-500 group-hover:scale-[1.03] group-hover:opacity-90"
+        />
+        <div class="absolute inset-0 bg-gradient-to-t from-carbon-950 via-carbon-950/55 to-transparent" aria-hidden="true"></div>
+        <div class="absolute inset-x-0 bottom-0 p-7 sm:p-9">
+          <p class="eyebrow text-signal-400">จุดเริ่มต้นของคุณ</p>
+          <h3 class="display mt-3 text-4xl sm:text-5xl">
+            <a href="/th/destinations/#phitsanulok" class="after:absolute after:inset-0 after:content-['']">พิษณุโลก</a>
+          </h3>
+          <p class="mt-3 max-w-md text-[14.5px] leading-7 text-white/65">
+            วัด ตลาด และวิถีชีวิตริมน้ำใจกลางภาคเหนือตอนล่าง พร้อมรับส่งที่สนามบิน โรงแรม และที่อยู่ทั่วเมือง
+          </p>
+        </div>
+      </article>
+
+      <article class="reveal group relative overflow-hidden rounded-[2rem] bg-carbon-950 text-white shadow-lift">
+        <Image
+          src={sukhothaiSunset}
+          alt="เงาของวัดมหาธาตุยามพระอาทิตย์ตกที่สุโขทัย"
+          widths={[480, 768, 1024]}
+          sizes="(min-width: 1024px) 48vw, 100vw"
+          format="webp"
+          quality={78}
+          loading="lazy"
+          class="aspect-[4/3] w-full object-cover opacity-80 transition duration-500 group-hover:scale-[1.03] group-hover:opacity-90"
+        />
+        <div class="absolute inset-0 bg-gradient-to-t from-carbon-950 via-carbon-950/55 to-transparent" aria-hidden="true"></div>
+        <div class="absolute inset-x-0 bottom-0 p-7 sm:p-9">
+          <p class="eyebrow text-signal-400">ยอดนิยมสำหรับเที่ยววันเดียว</p>
+          <h3 class="display mt-3 text-4xl sm:text-5xl">
+            <a href="/th/destinations/#sukhothai" class="after:absolute after:inset-0 after:content-['']">สุโขทัย</a>
+          </h3>
+          <p class="mt-3 max-w-md text-[14.5px] leading-7 text-white/65">
+            ซากปรักหักพังโบราณ พระพุทธรูป และสระน้ำอันสงบร่มรื่นในอุทยานประวัติศาสตร์สุโขทัยซึ่งขึ้นทะเบียนเป็นมรดกโลก
+          </p>
+        </div>
+      </article>
+    </div>
+
+    <div class="reveal mt-8 flex flex-col gap-4 rounded-2xl border border-carbon-900/[0.07] bg-white p-6 shadow-card sm:flex-row sm:items-center sm:justify-between sm:p-7">
+      <p class="text-sm font-semibold uppercase tracking-[0.08em] text-carbon-600">ไปได้เช่นกัน</p>
+      <ul class="flex flex-wrap gap-2">
+        {
+          otherDestinations.map((destination) => (
+            <li>
+              <a
+                href={`/th/destinations/#${destination.slug}`}
+                class="inline-flex items-center gap-2 rounded-full border border-carbon-900/10 px-4 py-2 text-sm font-medium text-carbon-800 transition-colors hover:border-signal-600 hover:bg-signal-600 hover:text-white"
+              >
+                {destination.name}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section class="relative isolate overflow-hidden bg-carbon-950 py-20 text-white sm:py-24 lg:py-28">
+    <div class="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
+      <div class="absolute -left-32 top-10 h-96 w-96 rounded-full bg-signal-600/20 blur-[120px]"></div>
+      <div class="checker absolute right-0 top-0 h-48 w-64 text-white/[0.05] [mask-image:linear-gradient(to_bottom_left,black,transparent)]"></div>
+    </div>
+
+    <div class="wrap grid gap-12 lg:grid-cols-12 lg:gap-16">
+      <div class="reveal lg:col-span-5">
+        <p class="eyebrow text-signal-400">วิธีการจอง</p>
+        <h2 class="display mt-5 text-4xl sm:text-5xl lg:text-6xl">จองรถง่าย ๆ แค่ไม่กี่ขั้นตอน</h2>
+        <p class="mt-6 max-w-md text-base leading-7 text-white/60">
+          ไม่มีแบบฟอร์มออนไลน์หรือระบบจองที่ยุ่งยาก แค่ส่งแผนการเดินทางมาให้เรา แล้วเราจะดูแลส่วนที่เหลือเอง
+        </p>
+
+        <div class="mt-8 rounded-2xl border border-white/10 bg-white/[0.04] p-6">
+          <p class="text-[11px] font-semibold uppercase tracking-[0.16em] text-signal-400">ตัวอย่างเส้นทาง</p>
+          <ul class="mt-4 grid gap-2.5 text-[14.5px] text-white/65">
+            {
+              exampleTrips.map((trip) => (
+                <li class="flex items-start gap-2.5">
+                  <Icon name="lucide:map-pin" size={16} class="mt-0.5 shrink-0 text-signal-400" />
+                  <span>{trip}</span>
+                </li>
+              ))
+            }
+          </ul>
+          <p class="mt-4 text-sm leading-6 text-white/55">จะไปที่อื่นใช่ไหม? ถามเราได้เลย เรายินดีเสนอราคาตามเส้นทางของคุณ</p>
+        </div>
+      </div>
+
+      <div class="grid gap-4 lg:col-span-7">
+        {
+          steps.map((step) => (
+            <article class="reveal rounded-2xl border border-white/10 bg-white/[0.04] p-6 sm:p-8">
+              <div class="flex flex-col gap-5 sm:flex-row sm:items-start">
+                <span class="icon-tile-dark">
+                  <Icon name={step.icon} size={22} />
+                </span>
+                <div>
+                  <p class="text-[11px] font-semibold uppercase tracking-[0.22em] text-signal-400">{step.num}</p>
+                  <h3 class="display mt-2 text-3xl">{step.title}</h3>
+                  <p class="mt-3 text-[15px] leading-7 text-white/60">{step.text}</p>
+                </div>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <CtaBand
+    lang="th"
+    title="พร้อมสำรวจพิษณุโลกหรือยัง?"
+    lead="ส่งวันเดินทางและจุดหมายมาทาง LINE โทรหาเรา หรือส่งอีเมล แล้วเราจะยืนยันรถว่างและราคาให้คุณ"
+  />
+</BaseLayout>

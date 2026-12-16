@@ -1,0 +1,273 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import { Icon } from 'astro-icon/components';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { siteTh } from '../../data/th';
+import airportImg from '../../assets/images/airport-terminal.jpg';
+import sukhothaiWat from '../../assets/images/sukhothai-wat.jpg';
+import thaiRoad from '../../assets/images/thai-road.jpg';
+
+const site = siteTh;
+
+type ServiceBlock = {
+  id: string;
+  num: string;
+  icon: string;
+  eyebrow: string;
+  title: string;
+  text: string[];
+  href?: string;
+  linkLabel?: string;
+  image?: ImageMetadata;
+  imageAlt?: string;
+};
+
+const serviceBlocks: ServiceBlock[] = [
+  {
+    id: 'airport-transfers',
+    num: '01',
+    icon: 'lucide:plane-landing',
+    eyebrow: 'รับส่งสนามบิน',
+    title: 'รับและส่งที่สนามบินพิษณุโลก',
+    text: [
+      'เริ่มหรือปิดท้ายการเดินทางด้วยรถรับส่งส่วนตัวไปหรือจากสนามบินพิษณุโลก (PHS) ส่งรายละเอียดเที่ยวบินมาให้เรา แล้วเราจะจัดรถรับหรือส่งตามเวลาที่คุณต้องการ',
+      'เราพาคุณจากสนามบินเข้าเมืองพิษณุโลก หรือต่อไปยังจังหวัดใกล้เคียงอย่างสุโขทัย พิจิตร อุตรดิตถ์ กำแพงเพชร และเพชรบูรณ์',
+    ],
+    href: '/th/airport-transfer/',
+    linkLabel: 'รายละเอียดรับส่งสนามบิน',
+    image: airportImg,
+    imageAlt: 'ผู้โดยสารเดินอยู่ในอาคารผู้โดยสารสนามบิน',
+  },
+  {
+    id: 'transfers',
+    num: '02',
+    icon: 'lucide:map-pin',
+    eyebrow: 'รับส่งในเมืองและโรงแรม',
+    title: 'เที่ยวในพิษณุโลก',
+    text: [
+      'ต้องการเดินทางจากโรงแรมไปสนามบิน สถานีขนส่ง วัด ร้านอาหาร หรือตลาดในเมืองใช่ไหม? เรามีบริการรถส่วนตัวในพิษณุโลกตามเวลาที่คุณสะดวก',
+      'นอกจากนี้ยังมีบริการรับส่งตรงระหว่างเมืองไปยังจังหวัดใกล้เคียงเมื่อคุณต้องการเดินทางต่อไป',
+    ],
+  },
+  {
+    id: 'day-trips',
+    num: '03',
+    icon: 'lucide:landmark',
+    eyebrow: 'เที่ยววันเดียวและเที่ยวชม',
+    title: 'เที่ยวสุโขทัยและที่อื่น ๆ',
+    text: [
+      'มีเวลาทั้งวันไหม? เช่ารถพร้อมคนขับไปเที่ยวอุทยานประวัติศาสตร์สุโขทัย หรือจังหวัดใกล้เคียงอย่างพิจิตร อุตรดิตถ์ กำแพงเพชร และเพชรบูรณ์',
+      'บอกเราว่าคุณอยากไปที่ไหนและอยากอยู่ที่นานแค่ไหน แล้วเราจะวางแผนเส้นทางร่วมกับคุณ',
+    ],
+    image: sukhothaiWat,
+    imageAlt: 'เจดีย์โบราณสะท้อนในสระน้ำที่อุทยานประวัติศาสตร์สุโขทัย',
+  },
+  {
+    id: 'custom-trips',
+    num: '04',
+    icon: 'lucide:route',
+    eyebrow: 'ทริปตามต้องการ',
+    title: 'อยากไปที่อื่นใช่ไหม?',
+    text: [
+      'รับจากสนามบินพร้อมแวะในเมือง ทริปหลายจุดกับครอบครัว หรือจุดหมายที่ไม่ได้ระบุไว้ที่นี่ แค่ถามเราได้เลย',
+      'ส่งแผนการเดินทางมาให้เรา แล้วเราจะบอกว่าจัดได้อย่างไรและเสนอราคาให้',
+    ],
+  },
+];
+
+const goodToKnow = [
+  {
+    icon: 'lucide:car-front',
+    title: 'รถเก๋งส่วนตัว',
+    text: 'คุณเดินทางด้วยรถเก๋งปรับอากาศสำหรับกลุ่มของคุณและคนขับโดยเฉพาะ',
+  },
+  {
+    icon: 'lucide:message-circle',
+    title: 'จองโดยตรง',
+    text: 'ติดต่อจองการเดินทางกับเราได้โดยตรงทาง LINE โทรศัพท์ หรืออีเมล',
+  },
+  {
+    icon: 'lucide:badge-check',
+    title: 'ราคาชัดเจน',
+    text: 'เรายืนยันรถว่างและตกลงราคากับคุณก่อนการเดินทาง',
+  },
+  {
+    icon: 'lucide:luggage',
+    title: 'กระเป๋าเดินทาง',
+    text: 'บอกจำนวนกระเป๋าที่จะนำมา แล้วเราจะยืนยันว่ารถเหมาะกับคุณ',
+  },
+];
+---
+
+<BaseLayout
+  lang="th"
+  title="บริการ | รถรับส่งส่วนตัวและเที่ยววันเดียวในพิษณุโลก"
+  description="บริการรถยนต์ส่วนตัวในพิษณุโลก: รับส่งสนามบินพิษณุโลก (PHS) รับส่งในเมืองและโรงแรม เที่ยววันเดียวที่สุโขทัยและจังหวัดใกล้เคียง และทริปตามต้องการ ส่งข้อความทาง LINE หรือโทรหาเราเพื่อขอราคา"
+>
+  <PageHero
+    lang="th"
+    eyebrow="บริการ"
+    title="รถรับส่งส่วนตัวและเที่ยววันเดียว"
+    lead="ตั้งแต่การรับส่งสนามบินเพียงเที่ยวเดียว ไปจนถึงการเที่ยวชมวัดโบราณทั้งวัน ทุกการเดินทางเป็นแบบส่วนตัว สะดวกสบาย และจัดตามแผนของคุณ"
+  />
+
+  <!-- Good to know strip -->
+  <section class="relative z-10 -mt-10 lg:-mt-14" aria-label="ข้อมูลน่ารู้">
+    <div class="wrap grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {
+        goodToKnow.map((item) => (
+          <div class="reveal flex gap-4 rounded-2xl border border-carbon-900/[0.06] bg-white p-5 shadow-card">
+            <span class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-signal-600 text-white">
+              <Icon name={item.icon} size={20} />
+            </span>
+            <div>
+              <h2 class="font-display text-[21px] font-bold leading-tight tracking-wide text-carbon-950">
+                {item.title}
+              </h2>
+              <p class="mt-2 text-[13.5px] leading-6 text-carbon-600">{item.text}</p>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- Service blocks -->
+  <section class="wrap py-20 sm:py-24 lg:py-28">
+    <div class="space-y-16 lg:space-y-24">
+      {
+        serviceBlocks.map((block, index) => (
+          <article id={block.id} class="scroll-mt-28 grid items-center gap-8 lg:grid-cols-12 lg:gap-14">
+            <div class:list={['reveal lg:col-span-6', index % 2 === 1 && 'lg:order-2']}>
+              <div class="flex items-center gap-4">
+                <span class="icon-tile">
+                  <Icon name={block.icon} size={22} />
+                </span>
+                <p class="eyebrow text-signal-700">{block.eyebrow}</p>
+              </div>
+              <h2 class="display mt-6 text-4xl sm:text-5xl lg:text-[3rem]">{block.title}</h2>
+              <div class="prose-body mt-5">
+                {block.text.map((paragraph) => (
+                  <p>{paragraph}</p>
+                ))}
+              </div>
+              {block.href ? (
+                <a href={block.href} class="btn btn-dark btn-sm mt-7">
+                  {block.linkLabel}
+                  <Icon name="lucide:arrow-right" size={15} />
+                </a>
+              ) : (
+                <a href="/th/contact/" class="btn btn-dark btn-sm mt-7">
+                  สอบถามทริปนี้
+                  <Icon name="lucide:arrow-right" size={15} />
+                </a>
+              )}
+            </div>
+
+            <div class:list={['reveal lg:col-span-6', index % 2 === 1 && 'lg:order-1']}>
+              {block.image ? (
+                <div class="relative overflow-hidden rounded-[2rem] shadow-lift">
+                  <Image
+                    src={block.image}
+                    alt={block.imageAlt ?? ''}
+                    widths={[480, 768, 1024]}
+                    sizes="(min-width: 1024px) 46vw, 100vw"
+                    format="webp"
+                    quality={80}
+                    loading="lazy"
+                    class="aspect-[4/3] w-full object-cover"
+                  />
+                </div>
+              ) : (
+                <div class="relative isolate overflow-hidden rounded-[2rem] bg-carbon-950 p-8 text-white shadow-lift sm:p-10">
+                  <div class="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
+                    <div class="absolute -right-16 -top-16 h-64 w-64 rounded-full bg-signal-600/25 blur-[100px]"></div>
+                    <div class="checker absolute -bottom-5 right-5 h-32 w-48 rotate-[-8deg] text-white/[0.06]"></div>
+                  </div>
+                  <p class="font-display text-[2.2rem] font-extrabold leading-tight tracking-tight sm:text-5xl">
+                    ทริปของคุณ <span class="text-signal-400">ในแบบของคุณ</span>
+                  </p>
+                  <p class="mt-4 max-w-sm text-[15px] leading-7 text-white/60">
+                    บอกเราว่าคุณอยากไปที่ไหน อยากอยู่ที่นานแค่ไหน และเดินทางกันกี่คน เราจะช่วยวางแผนส่วนที่เหลือให้เอง
+                  </p>
+                  <div class="mt-7 flex flex-wrap gap-3">
+                    <span class="inline-flex items-center gap-2 rounded-full border border-white/15 px-4 py-2 text-sm text-white/75">
+                      <Icon name="lucide:calendar-days" size={15} class="text-signal-400" />
+                      เลือกวันเดินทาง
+                    </span>
+                    <span class="inline-flex items-center gap-2 rounded-full border border-white/15 px-4 py-2 text-sm text-white/75">
+                      <Icon name="lucide:map-pinned" size={15} class="text-signal-400" />
+                      เลือกจุดแวะ
+                    </span>
+                    <span class="inline-flex items-center gap-2 rounded-full border border-white/15 px-4 py-2 text-sm text-white/75">
+                      <Icon name="lucide:users" size={15} class="text-signal-400" />
+                      สำหรับกลุ่มของคุณ
+                    </span>
+                  </div>
+                </div>
+              )}
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- Pricing explainer -->
+  <section class="border-y border-carbon-900/[0.06] bg-bone-100 py-16 sm:py-20 lg:py-24">
+    <div class="wrap grid items-center gap-10 lg:grid-cols-12">
+      <div class="reveal lg:col-span-5">
+        <div class="relative overflow-hidden rounded-[2rem] shadow-lift">
+          <Image
+            src={thaiRoad}
+            alt="ถนนลาดยางเงียบ ๆ คดเคี้ยวผ่านเนินเขาสีเขียวในประเทศไทย"
+            widths={[480, 768, 1024]}
+            sizes="(min-width: 1024px) 40vw, 100vw"
+            format="webp"
+            quality={80}
+            loading="lazy"
+            class="aspect-[4/3] w-full object-cover"
+          />
+        </div>
+      </div>
+      <div class="reveal lg:col-span-7">
+        <p class="eyebrow text-signal-700">ราคา</p>
+        <h2 class="display mt-5 text-4xl sm:text-5xl lg:text-6xl">
+          ราคาชัดเจน <span class="text-signal-600">ก่อนจอง</span>
+        </h2>
+        <div class="prose-body mt-6 max-w-2xl">
+          <p>
+            ทุกทริปคิดราคาแยกกัน เพราะราคาขึ้นอยู่กับเส้นทาง จำนวนผู้โดยสาร และกระเป๋าเดินทางที่คุณนำมา
+          </p>
+          <p>
+            ส่งแผนการเดินทางมาทาง LINE โทรหาเรา หรือส่งอีเมล แล้วเราจะยืนยันรถว่างและตกลงราคากับคุณก่อนการเดินทาง
+            ไม่มีค่าใช้จ่ายแอบแฝง แค่บอกเราว่าคุณต้องการอะไร
+          </p>
+        </div>
+        <div class="mt-8 flex flex-wrap gap-3">
+          {
+            site.phone.display && (
+              <a href={site.phone.href} class="btn btn-primary btn-sm">
+                <Icon name="lucide:phone" size={15} />
+                โทร {site.phone.display}
+              </a>
+            )
+          }
+          <a href="/th/contact/" class="btn btn-outline-dark btn-sm">
+            ขอใบเสนอราคา
+            <Icon name="lucide:arrow-right" size={15} />
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand
+    lang="th"
+    title="ไปกันเลยดีกว่า"
+    lead="บอกวันเดินทางและจุดหมายที่คุณอยากไป เราจะยืนยันรถว่างและส่งราคาให้คุณ"
+  />
+</BaseLayout>

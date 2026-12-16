@@ -1,14 +1,18 @@
 ---
 import { Icon } from 'astro-icon/components';
+import { ui, type Lang } from '../i18n/ui';
 
 interface Props {
   eyebrow: string;
   title: string;
   lead?: string;
   crumb?: string;
+  lang?: Lang;
 }
-const { eyebrow, title, lead, crumb } = Astro.props;
+const { eyebrow, title, lead, crumb, lang = 'en' } = Astro.props;
+const t = ui[lang];
 const current = crumb ?? title;
+const homeHref = lang === 'th' ? '/th/' : '/';
 ---
 
 <section class="relative isolate overflow-hidden bg-carbon-950 text-white">
@@ -20,10 +24,10 @@ const current = crumb ?? title;
   </div>
 
   <div class="wrap pb-14 pt-9 sm:pt-11 lg:pb-24 lg:pt-14">
-    <nav aria-label="Breadcrumb" class="text-[11px] font-semibold uppercase tracking-[0.16em] text-white/60">
+    <nav aria-label={t.breadcrumb} class="text-[11px] font-semibold uppercase tracking-[0.16em] text-white/60">
       <ol class="flex flex-wrap items-center gap-2">
         <li>
-          <a href="/" class="transition-colors hover:text-white">Home</a>
+          <a href={homeHref} class="transition-colors hover:text-white">{t.homeCrumb}</a>
         </li>
         <li aria-hidden="true">
           <Icon name="lucide:chevron-right" size={13} />

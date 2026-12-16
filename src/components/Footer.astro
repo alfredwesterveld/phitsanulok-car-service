@@ -1,10 +1,23 @@
 ---
 import { Icon } from 'astro-icon/components';
 import Logo from './Logo.astro';
-import { site, fullAddress, navItems } from '../data/site';
+import { site as siteEn, navItems as navItemsEn } from '../data/site';
+import { siteTh, navItemsTh } from '../data/th';
+import { ui, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang?: Lang;
+}
+const { lang = 'en' } = Astro.props;
+
+const t = ui[lang];
+const site = lang === 'th' ? siteTh : siteEn;
+const navItems = lang === 'th' ? navItemsTh : navItemsEn;
+const homeHref = lang === 'th' ? '/th/' : '/';
+const contactHref = lang === 'th' ? '/th/contact/' : '/contact/';
 
 const year = new Date().getFullYear();
-const footerLinks = navItems.filter((item) => item.href !== '/' && item.href !== '/contact/');
+const footerLinks = navItems.filter((item) => item.href !== homeHref && item.href !== contactHref);
 const hasAddress = Boolean(site.address.street);
 const hasPhone = Boolean(site.phone.display);
 const hasEmail = Boolean(site.email);
@@ -15,7 +28,7 @@ const hasEmail = Boolean(site.email);
 
   <div class="wrap grid gap-12 py-16 lg:grid-cols-12 lg:gap-8 lg:py-20">
     <div class="lg:col-span-5">
-      <Logo />
+      <Logo lang={lang} />
       <p class="mt-6 max-w-sm text-[15px] leading-7 text-white/55">{site.description}</p>
       {
         site.social.length > 0 && (
@@ -37,7 +50,7 @@ const hasEmail = Boolean(site.email);
     </div>
 
     <div class="lg:col-span-3">
-      <h2 class="text-[11px] font-semibold uppercase tracking-[0.24em] text-white/60">Menu</h2>
+      <h2 class="text-[11px] font-semibold uppercase tracking-[0.24em] text-white/60">{t.menu}</h2>
       <ul class="mt-5 grid gap-2.5 text-[14.5px]">
         {
           footerLinks.map((item) => (
@@ -52,7 +65,7 @@ const hasEmail = Boolean(site.email);
     </div>
 
     <div class="lg:col-span-4">
-      <h2 class="text-[11px] font-semibold uppercase tracking-[0.24em] text-white/60">Contact</h2>
+      <h2 class="text-[11px] font-semibold uppercase tracking-[0.24em] text-white/60">{t.contact}</h2>
       <ul class="mt-5 grid gap-4 text-[14.5px] leading-6">
         {
           hasAddress && (
@@ -74,7 +87,7 @@ const hasEmail = Boolean(site.email);
                 {site.mobile.display && (
                   <>
                     <br />
-                    <span class="text-white/60">Mobile:</span>{' '}
+                    <span class="text-white/60">{t.mobileLabel}</span>{' '}
                     <a href={site.mobile.href} class="transition-colors hover:text-white">{site.mobile.display}</a>
                   </>
                 )}
@@ -102,14 +115,20 @@ const hasEmail = Boolean(site.email);
             </li>
           )
         }
+        <li class="flex gap-3">
+          <Icon name="lucide:link" size={17} class="mt-1 shrink-0 text-signal-400" />
+          <a href={contactHref} class="text-white/65 transition-colors hover:text-white">
+            {t.ctaContact}
+          </a>
+        </li>
       </ul>
     </div>
   </div>
 
   <div class="border-t border-white/10">
     <div class="wrap flex flex-col gap-2 py-6 text-xs text-white/60 sm:flex-row sm:items-center sm:justify-between">
-      <p>© {year} {site.name} · All rights reserved</p>
-      <p>{hasAddress ? fullAddress : new URL(site.url).hostname}</p>
+      <p>© {year} {site.name} · {t.allRightsReserved}</p>
+      <p>{hasAddress ? `${site.address.street}, ${site.address.city}` : new URL(site.url).hostname}</p>
     </div>
   </div>
 </footer>

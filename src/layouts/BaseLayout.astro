@@ -1,16 +1,24 @@
 ---
 import '../styles/global.css';
 import '@fontsource-variable/inter';
+import '@fontsource-variable/noto-sans-thai';
 import '@fontsource/barlow-condensed/latin-600.css';
 import '@fontsource/barlow-condensed/latin-700.css';
 import '@fontsource/barlow-condensed/latin-800.css';
 import '@fontsource/barlow-condensed/latin-800-italic.css';
+import '@fontsource/kanit/thai-600.css';
+import '@fontsource/kanit/thai-700.css';
+import '@fontsource/kanit/thai-800.css';
 import barlow800Url from '@fontsource/barlow-condensed/files/barlow-condensed-latin-800-normal.woff2?url';
 import barlow800ItalicUrl from '@fontsource/barlow-condensed/files/barlow-condensed-latin-800-italic.woff2?url';
 import interUrl from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
+import kanit800Url from '@fontsource/kanit/files/kanit-thai-800-normal.woff2?url';
+import notoThaiUrl from '@fontsource-variable/noto-sans-thai/files/noto-sans-thai-thai-wght-normal.woff2?url';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import { site } from '../data/site';
+import { site as siteEn } from '../data/site';
+import { siteTh } from '../data/th';
+import { ui, type Lang } from '../i18n/ui';
 
 interface Props {
   title: string;
@@ -18,6 +26,7 @@ interface Props {
   image?: string;
   schemaType?: 'LocalBusiness' | 'Organization' | 'AutoRepair' | 'Restaurant' | 'Store';
   noindex?: boolean;
+  lang?: Lang;
 }
 const {
   title,
@@ -25,20 +34,33 @@ const {
   image = '/og-image.jpg',
   schemaType = 'LocalBusiness',
   noindex = false,
+  lang = 'en',
 } = Astro.props;
 
-const canonical = new URL(Astro.url.pathname, Astro.site ?? site.url).toString();
-const ogImage = new URL(image, Astro.site ?? site.url).toString();
+const t = ui[lang];
+const site = lang === 'th' ? siteTh : siteEn;
+const siteUrl = siteEn.url;
+
+const currentPath = Astro.url.pathname;
+const isThaiPath = currentPath === '/th' || currentPath.startsWith('/th/');
+const enPath = isThaiPath ? currentPath.replace(/^\/th/, '') || '/' : currentPath;
+const thPath = isThaiPath ? currentPath : currentPath === '/' ? '/th/' : `/th${currentPath}`;
+
+const canonical = new URL(currentPath, Astro.site ?? siteUrl).toString();
+const ogImage = new URL(image, Astro.site ?? siteUrl).toString();
+const enUrl = new URL(enPath, Astro.site ?? siteUrl).toString();
+const thUrl = new URL(thPath, Astro.site ?? siteUrl).toString();
 const hasAddress = Boolean(site.address.street);
 
 const jsonLd: Record<string, unknown> = {
   '@context': 'https://schema.org',
   '@type': schemaType,
-  '@id': `${site.url}/#organization`,
+  '@id': `${siteUrl}/#organization`,
   name: site.name,
   description,
-  url: `${site.url}/`,
-  image: `${site.url}/og-image.jpg`,
+  url: `${siteUrl}/`,
+  image: `${siteUrl}/og-image.jpg`,
+  inLanguage: lang === 'th' ? 'th' : 'en',
   ...(site.phone.display ? { telephone: site.phone.href.replace(/^tel:/, '') } : {}),
   ...(site.email ? { email: site.email } : {}),
   ...(hasAddress
@@ -59,7 +81,7 @@ const jsonLdString = JSON.stringify(jsonLd).replace(/</g, '\\u003c');
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -67,6 +89,15 @@ const jsonLdString = JSON.stringify(jsonLd).replace(/</g, '\\u003c');
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    {
+      !noindex && (
+        <>
+          <link rel="alternate" hreflang="en" href={enUrl} />
+          <link rel="alternate" hreflang="th" href={thUrl} />
+          <link rel="alternate" hreflang="x-default" href={enUrl} />
+        </>
+      )
+    }
     <meta name="theme-color" content="#070708" />
     <meta name="color-scheme" content="light" />
     <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow'} />
@@ -74,13 +105,21 @@ const jsonLdString = JSON.stringify(jsonLd).replace(/</g, '\\u003c');
     <link rel="preload" href={barlow800Url} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={barlow800ItalicUrl} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={interUrl} as="font" type="font/woff2" crossorigin />
+    {
+      lang === 'th' && (
+        <>
+          <link rel="preload" href={kanit800Url} as="font" type="font/woff2" crossorigin />
+          <link rel="preload" href={notoThaiUrl} as="font" type="font/woff2" crossorigin />
+        </>
+      )
+    }
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
 
     <meta property="og:type" content="website" />
-    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale" content={lang === 'th' ? 'th_TH' : 'en_US'} />
     <meta property="og:site_name" content={site.name} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
@@ -101,16 +140,16 @@ const jsonLdString = JSON.stringify(jsonLd).replace(/</g, '\\u003c');
       href="#main"
       class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-signal-600 focus:px-5 focus:py-3 focus:text-sm focus:font-semibold focus:text-white"
     >
-      Skip to content
+      {t.skipToContent}
     </a>
 
-    <Header currentPath={Astro.url.pathname} />
+    <Header currentPath={currentPath} lang={lang} />
 
     <main id="main">
       <slot />
     </main>
 
-    <Footer />
+    <Footer lang={lang} />
 
     <script>
       document.documentElement.classList.add('js');

@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-display: "Barlow Condensed", "Arial Narrow", ui-sans-serif, sans-serif;
+  --font-sans: "Inter Variable", "Noto Sans Thai Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Barlow Condensed", "Kanit", "Noto Sans Thai Variable", "Arial Narrow", ui-sans-serif, sans-serif;
 
   --color-carbon-950: #070708;
   --color-carbon-900: #0c0c0e;
@@ -192,4 +192,20 @@
     transform: none !important;
     transition: none !important;
   }
+}
+
+/* Thai typography: Kanit for display headings, Noto Sans Thai for body copy. */
+html[lang="th"] .display {
+  font-family: "Kanit", "Barlow Condensed", "Noto Sans Thai Variable", sans-serif;
+  font-weight: 800;
+  line-height: 1.22;
+  letter-spacing: 0;
+}
+
+html[lang="th"] .eyebrow {
+  letter-spacing: 0.06em;
+}
+
+html[lang="th"] .btn {
+  font-weight: 600;
 }

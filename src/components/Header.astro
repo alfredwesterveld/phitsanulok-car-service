@@ -1,18 +1,32 @@
 ---
 import { Icon } from 'astro-icon/components';
 import Logo from './Logo.astro';
-import { navItems, site, fullAddress } from '../data/site';
+import { navItems as navItemsEn, site as siteEn, fullAddress as fullAddressEn } from '../data/site';
+import { navItemsTh, siteTh } from '../data/th';
+import { ui, type Lang } from '../i18n/ui';
 
 interface Props {
   currentPath: string;
+  lang?: Lang;
 }
-const { currentPath } = Astro.props;
+const { currentPath, lang = 'en' } = Astro.props;
 
-const isActive = (href: string) =>
-  href === '/' ? currentPath === '/' : currentPath === href || currentPath.startsWith(href);
+const t = ui[lang];
+const site = lang === 'th' ? siteTh : siteEn;
+const navItems = lang === 'th' ? navItemsTh : navItemsEn;
+const fullAddress = lang === 'th' ? fullAddressEn : fullAddressEn;
+const isThai = lang === 'th';
+
+const isActive = (href: string) => {
+  if (href === '/' || href === '/th/') return currentPath === href;
+  return currentPath === href || currentPath.startsWith(href);
+};
 const hasAddress = Boolean(site.address.street);
 const hasTopbar = hasAddress || Boolean(site.topbarNote);
-const mailHref = `mailto:${site.email}?subject=${encodeURIComponent('Website enquiry')}`;
+const mailHref = `mailto:${site.email}?subject=${encodeURIComponent(t.mailSubject)}`;
+
+const altLang: Lang = isThai ? 'en' : 'th';
+const altHref = isThai ? currentPath.replace(/^\/th/, '') || '/' : currentPath === '/' ? '/th/' : `/th${currentPath}`;
 ---
 
 {
@@ -39,10 +53,10 @@ const mailHref = `mailto:${site.email}?subject=${encodeURIComponent('Website enq
 }
 
 <header class="sticky top-0 z-50 border-b border-white/10 bg-carbon-950/90 backdrop-blur-xl">
-  <div class="wrap flex h-[72px] items-center justify-between gap-4">
-    <Logo />
+  <div class="wrap flex h-[72px] items-center justify-between gap-2 sm:gap-4">
+    <Logo lang={lang} />
 
-    <nav aria-label="Main navigation" class="hidden items-center gap-0.5 xl:flex">
+    <nav aria-label={t.mainNav} class="hidden items-center gap-0.5 xl:flex">
       {
         navItems.map((item) => {
           const active = isActive(item.href);
@@ -63,10 +77,20 @@ const mailHref = `mailto:${site.email}?subject=${encodeURIComponent('Website enq
       }
     </nav>
 
-    <div class="flex items-center gap-2">
+    <div class="flex items-center gap-1.5 sm:gap-2">
+      <a
+        href={altHref}
+        hreflang={altLang}
+        lang={altLang}
+        aria-label={t.switchLanguage}
+        class="inline-flex h-10 shrink-0 items-center gap-1.5 rounded-full border border-white/15 px-2.5 text-[12px] font-semibold text-white/80 transition hover:bg-white/10 hover:text-white sm:px-3"
+      >
+        <Icon name="lucide:languages" size={15} class="hidden sm:block" />
+        <span>{t.switchLanguageShort}</span>
+      </a>
       {
         site.phone.display && (
-          <a href={site.phone.href} class="btn btn-primary btn-sm hidden shrink-0 whitespace-nowrap sm:inline-flex">
+          <a href={site.phone.href} class="btn btn-primary btn-sm hidden shrink-0 whitespace-nowrap md:inline-flex">
             <Icon name="lucide:phone" size={15} />
             <span>{site.phone.display}</span>
           </a>
@@ -75,10 +99,10 @@ const mailHref = `mailto:${site.email}?subject=${encodeURIComponent('Website enq
       <button
         id="menu-toggle"
         type="button"
-        class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/15 text-white transition hover:bg-white/10 xl:hidden"
+        class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/15 text-white transition hover:bg-white/10 sm:h-11 sm:w-11 xl:hidden"
         aria-controls="mobile-nav"
         aria-expanded="false"
-        aria-label="Open menu"
+        aria-label={t.openMenu}
       >
         <Icon name="lucide:menu" size={20} class="menu-open" />
         <Icon name="lucide:x" size={20} class="menu-close hidden" />
@@ -90,7 +114,7 @@ const mailHref = `mailto:${site.email}?subject=${encodeURIComponent('Website enq
     id="mobile-nav"
     class="absolute inset-x-0 top-full hidden max-h-[calc(100svh-72px)] overflow-y-auto border-b border-white/10 bg-carbon-950/[0.98] shadow-2xl backdrop-blur-xl xl:hidden"
   >
-    <nav aria-label="Mobile navigation" class="wrap grid gap-1 py-5">
+    <nav aria-label={t.mobileNav} class="wrap grid gap-1 py-5">
       {
         navItems.map((item) => {
           const active = isActive(item.href);
@@ -114,7 +138,7 @@ const mailHref = `mailto:${site.email}?subject=${encodeURIComponent('Website enq
           site.phone.display && (
             <a href={site.phone.href} class="btn btn-primary w-full">
               <Icon name="lucide:phone" size={16} />
-              Call {site.phone.display}
+              {t.call} {site.phone.display}
             </a>
           )
         }
@@ -122,7 +146,7 @@ const mailHref = `mailto:${site.email}?subject=${encodeURIComponent('Website enq
           site.email && (
             <a href={mailHref} class="btn btn-outline-light w-full">
               <Icon name="lucide:mail" size={16} />
-              Email us
+              {t.emailUs}
             </a>
           )
         }
@@ -134,6 +158,9 @@ const mailHref = `mailto:${site.email}?subject=${encodeURIComponent('Website enq
 <script>
   const toggle = document.getElementById('menu-toggle');
   const nav = document.getElementById('mobile-nav');
+  const labels = document.documentElement.lang === 'th'
+    ? { open: 'เปิดเมนู', close: 'ปิดเมนู' }
+    : { open: 'Open menu', close: 'Close menu' };
 
   if (toggle && nav) {
     const openIcon = toggle.querySelector('.menu-open');
@@ -141,7 +168,7 @@ const mailHref = `mailto:${site.email}?subject=${encodeURIComponent('Website enq
 
     const setOpen = (open: boolean) => {
       toggle.setAttribute('aria-expanded', String(open));
-      toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      toggle.setAttribute('aria-label', open ? labels.close : labels.open);
       nav.classList.toggle('hidden', !open);
       openIcon?.classList.toggle('hidden', open);
       closeIcon?.classList.toggle('hidden', !open);

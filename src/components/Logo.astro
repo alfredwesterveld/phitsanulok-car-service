@@ -1,10 +1,17 @@
 ---
-import { site } from '../data/site';
+import { site as siteEn } from '../data/site';
+import { siteTh } from '../data/th';
+import { ui, type Lang } from '../i18n/ui';
 
 interface Props {
   compact?: boolean;
+  lang?: Lang;
 }
-const { compact = false } = Astro.props;
+const { compact = false, lang = 'en' } = Astro.props;
+
+const t = ui[lang];
+const site = lang === 'th' ? siteTh : siteEn;
+const homeHref = lang === 'th' ? '/th/' : '/';
 
 const words = site.name.trim().split(/\s+/);
 const initials = (words.length > 1 ? words[0][0] + words[1][0] : words[0].slice(0, 2)).toUpperCase();
@@ -12,16 +19,16 @@ const first = words[0];
 const rest = words.slice(1).join(' ');
 ---
 
-<a href="/" class="group inline-flex min-w-0 shrink-0 items-center gap-2.5 sm:gap-3" aria-label={`${site.name} — home`}>
+<a href={homeHref} class="group inline-flex min-w-0 shrink-0 items-center gap-2 sm:gap-3" aria-label={`${site.name} ${t.homeAria}`}>
   <span
-    class="relative flex h-10 w-10 shrink-0 items-center justify-center sm:h-11 sm:w-11 overflow-hidden rounded-[14px] bg-signal-600 shadow-[inset_0_0_0_1px_rgb(255_255_255/0.16)] transition-transform duration-300 group-hover:-rotate-3"
+    class="relative flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-[12px] bg-signal-600 shadow-[inset_0_0_0_1px_rgb(255_255_255/0.16)] transition-transform duration-300 group-hover:-rotate-3 sm:h-11 sm:w-11 sm:rounded-[14px]"
     aria-hidden="true"
   >
     <span class="checker absolute inset-x-0 bottom-0 h-[11px] text-white/85"></span>
-    <span class="font-display -mt-1 text-[21px] font-extrabold italic leading-none tracking-tight text-white sm:text-[24px]">{initials}</span>
+    <span class="font-display -mt-1 text-[18px] font-extrabold italic leading-none tracking-tight text-white sm:text-[24px]">{initials}</span>
   </span>
   <span class="flex flex-col leading-none">
-    <span class="font-display text-[21px] font-extrabold uppercase italic leading-[0.82] tracking-[0.01em] text-white sm:text-[25px] xl:text-[29px]">
+    <span class="font-display text-[18px] font-extrabold uppercase italic leading-[0.82] tracking-[0.01em] text-white min-[400px]:text-[20px] sm:text-[25px] xl:text-[29px]">
       {first}{rest && <span class="text-signal-500"> {rest}</span>}
     </span>
     {!compact && site.tagline && (

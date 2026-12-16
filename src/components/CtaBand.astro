@@ -1,19 +1,24 @@
 ---
 import { Icon } from 'astro-icon/components';
-import { site } from '../data/site';
+import { site as siteEn } from '../data/site';
+import { siteTh } from '../data/th';
+import { ui, type Lang } from '../i18n/ui';
 
 interface Props {
   eyebrow?: string;
   title?: string;
   lead?: string;
+  lang?: Lang;
 }
-const {
-  eyebrow = 'Have a trip in mind?',
-  title = 'Let’s plan your ride.',
-  lead = `Tell us where you’re going and we’ll confirm availability and a price for your trip. Message ${site.name} on LINE, call or email.`,
-} = Astro.props;
+const { eyebrow, title, lead, lang = 'en' } = Astro.props;
+const t = ui[lang];
+const site = lang === 'th' ? siteTh : siteEn;
+const contactHref = lang === 'th' ? '/th/contact/' : '/contact/';
+const mailHref = `mailto:${site.email}?subject=${encodeURIComponent(t.mailSubject)}`;
 
-const mailHref = `mailto:${site.email}?subject=${encodeURIComponent('Website enquiry')}`;
+const heading = title ?? t.ctaTitle;
+const kicker = eyebrow ?? t.ctaEyebrow;
+const text = lead ?? t.ctaLead;
 ---
 
 <section class="wrap py-16 sm:py-20 lg:py-24">
@@ -25,27 +30,27 @@ const mailHref = `mailto:${site.email}?subject=${encodeURIComponent('Website enq
     </div>
 
     <div class="max-w-3xl">
-      <p class="eyebrow text-signal-400">{eyebrow}</p>
-      <h2 class="display mt-5 text-4xl sm:text-5xl lg:text-6xl">{title}</h2>
-      <p class="mt-5 max-w-xl text-base leading-7 text-white/65">{lead}</p>
+      <p class="eyebrow text-signal-400">{kicker}</p>
+      <h2 class="display mt-5 text-4xl sm:text-5xl lg:text-6xl">{heading}</h2>
+      <p class="mt-5 max-w-xl text-base leading-7 text-white/65">{text}</p>
       <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
         {
           site.phone.display && (
             <a href={site.phone.href} class="btn btn-primary">
               <Icon name="lucide:phone" size={16} />
-              Call {site.phone.display}
+              {t.call} {site.phone.display}
             </a>
           )
         }
-        <a href="/contact/" class="btn btn-outline-light">
+        <a href={contactHref} class="btn btn-outline-light">
           <Icon name="lucide:message-circle" size={16} />
-          Contact &amp; booking
+          {t.ctaContact}
         </a>
         {
           site.email && (
             <a href={mailHref} class="btn btn-outline-light">
               <Icon name="lucide:mail" size={16} />
-              Email us
+              {t.emailUs}
             </a>
           )
         }

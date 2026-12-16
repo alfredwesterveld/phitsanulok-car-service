@@ -1,0 +1,207 @@
+---
+import { Image } from 'astro:assets';
+import { Icon } from 'astro-icon/components';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { destinationsTh } from '../../data/th';
+import phitsBuddha from '../../assets/images/phitsanulok-buddha.jpg';
+import sukhothaiBuddha from '../../assets/images/sukhothai-buddha.jpg';
+import sukhothaiMarket from '../../assets/images/sukhothai-market.jpg';
+
+const featured = [
+  {
+    ...destinationsTh.find((d) => d.slug === 'phitsanulok')!,
+    image: phitsBuddha,
+    imageAlt: 'เศียรพระพุทธรูปสำริดโบราณจากพิษณุโลก',
+    points: [
+      'รับและส่งที่สนามบินพิษณุโลก (PHS)',
+      'โรงแรม บ้าน และที่อยู่ทั่วเมือง',
+      'แวะวัด ตลาด และริมน้ำ',
+      'จุดเริ่มต้นที่สะดวกสำหรับเที่ยวภาคเหนือตอนล่าง',
+    ],
+    ctaLabel: 'รับส่งสนามบินพิษณุโลก',
+    ctaHref: '/th/airport-transfer/',
+  },
+  {
+    ...destinationsTh.find((d) => d.slug === 'sukhothai')!,
+    image: sukhothaiBuddha,
+    imageAlt: 'พระพุทธรูปประทับอยู่ท่ามกลางต้นตาลที่อุทยานประวัติศาสตร์สุโขทัย',
+    points: [
+      'อุทยานประวัติศาสตร์สุโขทัยซึ่งขึ้นทะเบียนเป็นมรดกโลก',
+      'ซากปรักหักพังโบราณ พระพุทธรูป และสระน้ำอันสงบ',
+      'จุดหมายคลาสสิกสำหรับเที่ยววันเดียวจากพิษณุโลก',
+      'รถส่วนตัวพร้อมคนขับสำหรับกลุ่มของคุณ',
+    ],
+    ctaLabel: 'วางแผนเที่ยวสุโขทัย',
+    ctaHref: '/th/contact/',
+  },
+];
+
+const otherProvinces = destinationsTh.filter((d) => !['phitsanulok', 'sukhothai'].includes(d.slug));
+---
+
+<BaseLayout
+  lang="th"
+  title="จุดหมายปลายทางและเที่ยววันเดียวจากพิษณุโลก | Phitsanulok Car Service"
+  description="เที่ยววันเดียวและรับส่งส่วนตัวจากพิษณุโลกไปอุทยานประวัติศาสตร์สุโขทัย พิจิตร อุตรดิตถ์ กำแพงเพชร และเพชรบูรณ์ เที่ยวสบาย ๆ ในจังหวะของคุณเองด้วยรถส่วนตัวพร้อมคนขับ"
+>
+  <PageHero
+    lang="th"
+    eyebrow="จุดหมายปลายทาง"
+    title="เที่ยววันเดียวและจุดหมายปลายทาง"
+    lead="เราอยู่ในพิษณุโลก พร้อมพาคุณเที่ยวในเมือง ไปอุทยานประวัติศาสตร์สุโขทัย หรือจังหวัดใกล้เคียง"
+  />
+
+  <!-- Intro -->
+  <section class="wrap pt-16 sm:pt-20 lg:pt-24">
+    <div class="reveal mx-auto max-w-3xl text-center">
+      <p class="eyebrow justify-center text-signal-700">จะไปไหนดี?</p>
+      <h2 class="display mt-5 text-4xl sm:text-5xl lg:text-6xl">
+        เที่ยวสบาย ๆ <span class="text-signal-600">ในจังหวะของคุณเอง</span>
+      </h2>
+      <p class="mt-5 text-base leading-7 text-carbon-600">
+        พิษณุโลกตั้งอยู่ในภาคเหนือตอนล่างของประเทศไทย ใกล้กับอุทยานประวัติศาสตร์ เมืองริมน้ำ และทิวทัศน์ภูเขา
+        จองรถส่วนตัวพร้อมคนขับสำหรับเที่ยววันเดียว หรือให้เราส่งคุณถึงจุดหมายต่อไป
+      </p>
+    </div>
+  </section>
+
+  <!-- Featured destinations -->
+  <section class="wrap space-y-16 py-16 sm:py-20 lg:space-y-24 lg:py-24">
+    {
+      featured.map((place, index) => (
+        <article id={place.slug} class="scroll-mt-28 grid items-center gap-8 lg:grid-cols-12 lg:gap-14">
+          <div class:list={['reveal lg:col-span-6', index % 2 === 1 && 'lg:order-2']}>
+            <div class="relative overflow-hidden rounded-[2rem] shadow-lift">
+              <Image
+                src={place.image}
+                alt={place.imageAlt}
+                widths={[480, 768, 1024]}
+                sizes="(min-width: 1024px) 46vw, 100vw"
+                format="webp"
+                quality={80}
+                loading="lazy"
+                class="aspect-[4/3] w-full object-cover"
+              />
+            </div>
+          </div>
+          <div class:list={['reveal lg:col-span-6', index % 2 === 1 && 'lg:order-1']}>
+            <div class="flex items-center gap-4">
+              <span class="icon-tile">
+                <Icon name={place.icon} size={22} />
+              </span>
+              <p class="eyebrow text-signal-700">{place.tagline}</p>
+            </div>
+            <h2 class="display mt-6 text-4xl sm:text-5xl lg:text-[3.4rem]">{place.name}</h2>
+            <div class="prose-body mt-5">
+              <p>{place.blurb}</p>
+            </div>
+            <ul class="mt-7 grid gap-3 sm:grid-cols-2">
+              {place.points.map((point) => (
+                <li class="flex items-start gap-3 text-[14.5px] leading-6 text-carbon-700">
+                  <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-signal-600/10 text-signal-700">
+                    <Icon name="lucide:check" size={14} />
+                  </span>
+                  <span>{point}</span>
+                </li>
+              ))}
+            </ul>
+            <a href={place.ctaHref} class="btn btn-dark btn-sm mt-8">
+              {place.ctaLabel}
+              <Icon name="lucide:arrow-right" size={15} />
+            </a>
+          </div>
+        </article>
+      ))
+    }
+  </section>
+
+  <!-- Other provinces -->
+  <section class="border-y border-carbon-900/[0.06] bg-bone-100 py-20 sm:py-24">
+    <div class="wrap">
+      <div class="reveal">
+        <p class="eyebrow text-signal-700">จังหวัดใกล้เคียง</p>
+        <h2 class="display mt-5 max-w-2xl text-4xl sm:text-5xl lg:text-6xl">จุดหมายใกล้พิษณุโลกที่ไปได้เช่นกัน</h2>
+        <p class="mt-5 max-w-2xl text-base leading-7 text-carbon-600">
+          กำลังวางแผนไปจังหวัดใกล้เคียงเหล่านี้ใช่ไหม? เราพาคุณไปและกลับได้ หรือส่งคุณต่อสำหรับการเดินทางช่วงต่อไป
+        </p>
+      </div>
+
+      <div class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        {
+          otherProvinces.map((province) => (
+            <article id={province.slug} class="reveal flex scroll-mt-28 flex-col rounded-[2rem] border border-carbon-900/[0.07] bg-white p-7 shadow-card">
+              <span class="icon-tile">
+                <Icon name={province.icon} size={22} />
+              </span>
+              <p class="mt-6 text-[11px] font-semibold uppercase tracking-[0.08em] text-signal-700">{province.tagline}</p>
+              <h3 class="display mt-2 text-[2rem] leading-tight">{province.name}</h3>
+              <p class="mt-3 flex-1 text-[14.5px] leading-7 text-carbon-600">{province.blurb}</p>
+              <a href="/th/contact/" class="link-arrow mt-6">
+                สอบถามทริป
+                <Icon name="lucide:arrow-right" size={15} />
+              </a>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- Day trip info -->
+  <section class="wrap py-20 sm:py-24 lg:py-28">
+    <div class="grid items-center gap-10 lg:grid-cols-12 lg:gap-14">
+      <div class="reveal lg:col-span-6">
+        <p class="eyebrow text-signal-700">เที่ยววันเดียว</p>
+        <h2 class="display mt-5 text-4xl sm:text-5xl lg:text-6xl">
+          รถส่วนตัว <span class="text-signal-600">พร้อมคนขับที่รู้ทาง</span>
+        </h2>
+        <div class="prose-body mt-6">
+          <p>
+            เมื่อจองเที่ยววันเดียวกับเรา รถและคนขับจะเป็นของคุณตลอดทั้งวัน เราจะตกลงแผนร่วมกันล่วงหน้า
+            ทั้งสถานที่ที่อยากไป สิ่งที่อยากเห็น และระยะเวลาที่อยากอยู่
+          </p>
+          <p>
+            อยากผสมการเที่ยวสุโขทัยกับการแวะตลาดท้องถิ่นขากลับใช่ไหม? เดินทางมากับครอบครัวและอยากใช้เวลาแต่ละจุดมากขึ้น?
+            แค่บอกเราว่าคุณคิดอย่างไร แล้วเราจะช่วยวางเส้นทางที่เหมาะกับกลุ่มของคุณ
+          </p>
+        </div>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href="/th/contact/" class="btn btn-primary btn-sm">
+            วางแผนเที่ยววันเดียว
+            <Icon name="lucide:arrow-right" size={15} />
+          </a>
+          <a href="/th/services/" class="btn btn-outline-dark btn-sm">ดูบริการทั้งหมด</a>
+        </div>
+      </div>
+      <div class="reveal lg:col-span-6">
+        <figure class="relative overflow-hidden rounded-[2rem] shadow-lift">
+          <Image
+            src={sukhothaiMarket}
+            alt="ตลาดริมถนนยามพระอาทิตย์ตกใกล้สุโขทัย"
+            widths={[480, 768, 1024]}
+            sizes="(min-width: 1024px) 46vw, 100vw"
+            format="webp"
+            quality={80}
+            loading="lazy"
+            class="aspect-[4/3] w-full object-cover"
+          />
+          <figcaption class="absolute inset-x-4 bottom-4 rounded-2xl bg-carbon-950/85 px-5 py-4 text-sm leading-6 text-white/75 backdrop-blur-sm">
+            <span class="flex items-center gap-2.5">
+              <Icon name="lucide:map-pin" size={16} class="shrink-0 text-signal-400" />
+              บอกให้เราเพิ่มจุดแวะตลาดท้องถิ่นหรือชมพระอาทิตย์ตกในทริปวันเดียวของคุณได้
+            </span>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand
+    lang="th"
+    eyebrow="มีจุดหมายในใจแล้วใช่ไหม?"
+    title="มาวางแผนเที่ยววันเดียวกัน"
+    lead="ส่งวันเดินทางและสถานที่ที่คุณอยากไปมาให้เรา เราจะยืนยันรถว่างและตกลงราคากับคุณก่อนการจอง"
+  />
+</BaseLayout>

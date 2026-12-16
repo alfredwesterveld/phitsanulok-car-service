@@ -1,6 +1,6 @@
 # Phitsanulok Car Service — website
 
-English marketing website for a private car service in **Phitsanulok, Thailand**: private transfers, Phitsanulok Airport (PHS) pickups and day trips to Sukhothai, Phichit, Uttaradit, Kamphaeng Phet and Phetchabun.
+Bilingual (English + Thai) marketing website for a private car service in **Phitsanulok, Thailand**: private transfers, Phitsanulok Airport (PHS) pickups and day trips to Sukhothai, Phichit, Uttaradit, Kamphaeng Phet and Phetchabun. Includes a language selector in the header (ไทย / EN) with `hreflang` alternates.
 
 Built with **Astro 7**, **Tailwind CSS 4**, **TypeScript** and deployed to **Cloudflare Workers Static Assets** with the `cf` CLI.
 
@@ -30,6 +30,8 @@ After editing `site.ts`, run `node scripts/make-og.mjs src/assets/images/hero-su
 
 ## Pages
 
+English (`/`):
+
 - `/` — home (hero, features, welcome, services, destinations, how it works, CTA)
 - `/services/` — airport transfers, city & hotel rides, day trips, custom trips, pricing explainer
 - `/airport-transfer/` — Phitsanulok Airport (PHS) transfers, booking steps, what to send
@@ -38,13 +40,21 @@ After editing `site.ts`, run `node scripts/make-og.mjs src/assets/images/hero-su
 - `/contact/` — phone, LINE, email, booking checklist
 - `404` — custom not-found page
 
+Thai (`/th/` — same six pages, fully translated):
+
+- `/th/`, `/th/services/`, `/th/airport-transfer/`, `/th/destinations/`, `/th/about/`, `/th/contact/`
+
+The header language selector links each page to its counterpart in the other language; every page emits `hreflang="en"`, `hreflang="th"` and `x-default` alternates.
+
 ## Content rules
 
 - No invented facts: no prices, opening hours, reviews, guarantees, licences or legal claims are stated.
 - Prices are described as quoted per trip and agreed before booking.
 - Contact channels are LINE, phone and email only — there is no contact form, cookie banner, analytics or third-party request.
 - "Phitsanulok Airport (PHS)" is the only airport named; long-distance routes (e.g. Bangkok) are not advertised.
-- All pages are English (`lang="en"`).
+- English pages use `lang="en"`; Thai pages use `lang="th"` including `og:locale` and JSON-LD `inLanguage`.
+- Thai copy lives in `src/data/th.ts` (services, destinations, checklist, FAQ) and `src/i18n/ui.ts` (interface strings); Thai pages are under `src/pages/th/`.
+- Thai typography uses **Kanit** (display) and **Noto Sans Thai Variable** (body) via Fontsource, loaded with unicode-range subsets so English pages don't download Thai glyphs.
 
 ## Stack
 
@@ -53,7 +63,7 @@ After editing `site.ts`, run `node scripts/make-og.mjs src/assets/images/hero-su
 | Framework | Astro 7 (static output) |
 | Styling | Tailwind CSS 4 via `@tailwindcss/vite` |
 | Icons | `astro-icon` + Lucide (build-time inline SVG) |
-| Fonts | Fontsource: Barlow Condensed 600/700/800 + 800 italic, Inter Variable |
+| Fonts | Fontsource: Barlow Condensed 600/700/800 + 800 italic, Inter Variable, Kanit (Thai display), Noto Sans Thai Variable |
 | Images | `astro:assets` → responsive WebP |
 | Package manager | Bun 1.4.x |
 | Hosting | Cloudflare Workers Static Assets via `cf` CLI 1.1 |

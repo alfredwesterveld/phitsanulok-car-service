@@ -132,4 +132,4 @@ cf auth login            # or CLOUDFLARE_API_TOKEN + CLOUDFLARE_ACCOUNT_ID
 bun run deploy
 ```
 
-GitHub Actions: `.github/workflows/deploy.yml` runs audit, check, build and `bunx cf deploy ./dist` on push to `main` when `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` secrets are set. See `docs/DEPLOYMENT.md`.
+GitHub Actions: `docs/deploy-workflow.yml` runs audit, check, build and `bunx cf deploy ./dist` on push to `main` when `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` secrets are set. See `docs/DEPLOYMENT.md`.
